@@ -14,6 +14,63 @@ export type Database = {
   }
   public: {
     Tables: {
+      bespoke_trip_requests: {
+        Row: {
+          budget_tier: string | null
+          created_at: string
+          dietary: string[]
+          duration_max: number | null
+          duration_min: number | null
+          email: string
+          fitness_level: string | null
+          heli_upgrade: boolean
+          id: string
+          name: string
+          notes: string | null
+          party_size: number
+          specialist_guide: boolean
+          travel_month: string | null
+          travel_styles: string[]
+          whatsapp: string | null
+        }
+        Insert: {
+          budget_tier?: string | null
+          created_at?: string
+          dietary?: string[]
+          duration_max?: number | null
+          duration_min?: number | null
+          email: string
+          fitness_level?: string | null
+          heli_upgrade?: boolean
+          id?: string
+          name: string
+          notes?: string | null
+          party_size?: number
+          specialist_guide?: boolean
+          travel_month?: string | null
+          travel_styles?: string[]
+          whatsapp?: string | null
+        }
+        Update: {
+          budget_tier?: string | null
+          created_at?: string
+          dietary?: string[]
+          duration_max?: number | null
+          duration_min?: number | null
+          email?: string
+          fitness_level?: string | null
+          heli_upgrade?: boolean
+          id?: string
+          name?: string
+          notes?: string | null
+          party_size?: number
+          specialist_guide?: boolean
+          travel_month?: string | null
+          travel_styles?: string[]
+          whatsapp?: string | null
+        }
+        Relationships: []
+      }
       tour_inquiries: {
         Row: {
           created_at: string
