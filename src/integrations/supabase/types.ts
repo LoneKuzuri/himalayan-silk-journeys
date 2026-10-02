@@ -14,7 +14,48 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      tour_inquiries: {
+        Row: {
+          created_at: string
+          departure_date: string | null
+          dietary_needs: string | null
+          email: string
+          id: string
+          name: string
+          party_size: number
+          preferred_dates: string | null
+          special_requests: string | null
+          tour_slug: string
+          whatsapp: string | null
+        }
+        Insert: {
+          created_at?: string
+          departure_date?: string | null
+          dietary_needs?: string | null
+          email: string
+          id?: string
+          name: string
+          party_size?: number
+          preferred_dates?: string | null
+          special_requests?: string | null
+          tour_slug: string
+          whatsapp?: string | null
+        }
+        Update: {
+          created_at?: string
+          departure_date?: string | null
+          dietary_needs?: string | null
+          email?: string
+          id?: string
+          name?: string
+          party_size?: number
+          preferred_dates?: string | null
+          special_requests?: string | null
+          tour_slug?: string
+          whatsapp?: string | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
