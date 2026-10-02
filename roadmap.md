@@ -1,4 +1,4 @@
 # Roadmap
 - [x] Homepage
-- [ ] Everest tour detail page + tour_inquiries quote form
-- [ ] Design Your Journey wizard + bespoke_trip_requests table
+- [x] Everest tour detail page + tour_inquiries quote form
+- [x] Design Your Journey wizard + bespoke_trip_requests table
