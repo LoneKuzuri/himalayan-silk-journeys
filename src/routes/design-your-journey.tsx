@@ -157,8 +157,8 @@ function Wizard() {
                   </Q>
                   <Q label="Budget tier">
                     <div className="grid gap-3 sm:grid-cols-2">
-                      <Chip big on={budget === "Premium"} onClick={() => setBudget("Premium")}>Premium<span className="mt-1 block font-sans text-xs text-ivory/50">Approx. $600–1,000 per guest / night</span></Chip>
-                      <Chip big on={budget === "Ultra-Luxury"} onClick={() => setBudget("Ultra-Luxury")}>Ultra-Luxury<span className="mt-1 block font-sans text-xs text-ivory/50">$1,000+ per guest / night</span></Chip>
+                      <Chip big on={budget === "Premium"} onClick={() => setBudget("Premium")}>Premium</Chip>
+                      <Chip big on={budget === "Ultra-Luxury"} onClick={() => setBudget("Ultra-Luxury")}>Ultra-Luxury</Chip>
                     </div>
                   </Q>
                 </>
