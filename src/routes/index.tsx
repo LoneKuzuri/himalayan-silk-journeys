@@ -171,7 +171,7 @@ function Journeys() {
             <Link
               key={j.slug}
               to="/journeys/$slug"
-              params={{ slug: j.slug }}
+              params={{ slug: "everest-luxury-lodge-heli-trek" }}
               className={`reveal group relative block overflow-hidden ${i < 2 ? "lg:col-span-3" : "lg:col-span-2"}`}
               style={{ transitionDelay: `${(i % 3) * 120}ms` }}
             >
