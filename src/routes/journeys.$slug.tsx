@@ -10,7 +10,7 @@ import { everestDays, included, excluded } from "@/lib/tour-everest";
 import { WhatsAppIcon, waLink } from "@/components/WhatsAppIcon";
 import heroImg from "@/assets/everest-hero.jpg";
 
-const EVEREST = journeys[0];
+const EVEREST = journeys[0]!;
 
 export const Route = createFileRoute("/journeys/$slug")({
   head: () => {
@@ -103,9 +103,9 @@ function BookingPanel() {
       name: s("name") ?? "", email: s("email") ?? "", whatsapp: s("whatsapp"), departure_date: date || undefined,
       preferred_dates: s("preferred_dates"), party_size: guests, dietary_needs: s("dietary_needs"), special_requests: s("special_requests"),
     });
-    if (!parsed.success) return setError(parsed.error.issues[0].message);
+    if (!parsed.success) return setError(parsed.error.issues[0]?.message ?? "Please check the form");
     setStatus("sending");
-    const { error } = await supabase.from("tour_inquiries").insert({ ...parsed.data, tour_slug: EVEREST.slug });
+    const { error } = await supabase.from("tour_inquiries").insert({ ...Object.fromEntries(Object.entries(parsed.data).map(([k, v]) => [k, v ?? null])), name: parsed.data.name, email: parsed.data.email, tour_slug: EVEREST.slug });
     if (error) { setStatus("idle"); return setError("Something went wrong. Please try again or message us on WhatsApp."); }
     setStatus("done");
   }

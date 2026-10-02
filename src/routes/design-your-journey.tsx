@@ -80,10 +80,10 @@ function Wizard() {
   async function submit() {
     setError("");
     const p = contactSchema.safeParse(contact);
-    if (!p.success) return setError(p.error.issues[0].message);
+    if (!p.success) return setError(p.error.issues[0]?.message ?? "Please check the form");
     setSending(true);
     const { error } = await supabase.from("bespoke_trip_requests").insert({
-      travel_styles: styles, duration_min: duration[0], duration_max: duration[1], travel_month: month, party_size: party,
+      travel_styles: styles, duration_min: duration[0] ?? null, duration_max: duration[1] ?? null, travel_month: month, party_size: party,
       budget_tier: budget, dietary: diet.filter((d) => d !== "None"), heli_upgrade: !!heli, specialist_guide: !!guide, fitness_level: fitness,
       name: p.data.name, email: p.data.email, whatsapp: p.data.whatsapp || null, notes: p.data.notes || null,
     });
@@ -93,7 +93,7 @@ function Wizard() {
   }
 
   const next = () => {
-    if (!steps[step].valid) return setError("Please complete this step to continue.");
+    if (!steps[step]!.valid) return setError("Please complete this step to continue.");
     setError("");
     if (step === 3) submit(); else setStep(step + 1);
   };
@@ -130,8 +130,8 @@ function Wizard() {
           </div>
 
           <section key={step} className="mx-auto w-full max-w-3xl flex-1 animate-in fade-in slide-in-from-bottom-4 px-6 py-14 duration-700">
-            <h1 className="text-4xl leading-tight md:text-6xl">{steps[step].title}</h1>
-            <p className="mt-3 text-ivory/55">{steps[step].sub}</p>
+            <h1 className="text-4xl leading-tight md:text-6xl">{steps[step]!.title}</h1>
+            <p className="mt-3 text-ivory/55">{steps[step]!.sub}</p>
 
             <div className="mt-12 space-y-10">
               {step === 0 && (
