@@ -1,6 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
-import { journeys } from "@/lib/journeys";
+import { journeys, DETAIL_SLUG } from "@/lib/journeys";
+import { SiteNav } from "@/components/SiteNav";
+import { WhatsAppIcon, waLink } from "@/components/WhatsAppIcon";
+import { useCurrency } from "@/lib/currency";
 import hero from "@/assets/hero.jpg";
 import dining from "@/assets/dining.jpg";
 import suite from "@/assets/suite.jpg";
@@ -22,7 +25,7 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const WA = "https://wa.me/9779800000000";
+const WA = waLink();
 
 function useReveal() {
   useEffect(() => {
@@ -39,59 +42,6 @@ function Divider() {
 
 function Eyebrow({ children, light }: { children: ReactNode; light?: boolean }) {
   return <p className={`text-[11px] uppercase tracking-[0.35em] ${light ? "text-brass" : "text-brass"}`}>{children}</p>;
-}
-
-function WhatsAppIcon({ className = "h-5 w-5" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden>
-      <path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z" />
-    </svg>
-  );
-}
-
-function Nav() {
-  const [solid, setSolid] = useState(false);
-  const [open, setOpen] = useState(false);
-  useEffect(() => {
-    const f = () => setSolid(window.scrollY > 40);
-    f();
-    window.addEventListener("scroll", f);
-    return () => window.removeEventListener("scroll", f);
-  }, []);
-  const links = [
-    ["Circuits", "#circuits"],
-    ["Styles of Travel", "#experience"],
-    ["Trust Center", "#trust"],
-  ];
-  return (
-    <header className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 ${solid || open ? "bg-charcoal/95 backdrop-blur" : "bg-transparent"}`}>
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 text-ivory">
-        <a href="#top" className="leading-none">
-          <span className="font-serif text-2xl tracking-[0.18em]">HIMAVAT</span>
-          <span className="block text-[9px] uppercase tracking-[0.5em] text-brass">Journeys · Nepal</span>
-        </a>
-        <nav className="hidden items-center gap-9 text-[12px] uppercase tracking-[0.2em] lg:flex">
-          {links.map(([l, h]) => (
-            <a key={l} href={h} className="text-ivory/80 transition-colors hover:text-brass">{l}</a>
-          ))}
-        </nav>
-        <div className="flex items-center gap-4">
-          <span className="hidden text-[12px] tracking-[0.2em] text-ivory/70 sm:inline">USD $</span>
-          <Link to="/design-your-journey" className="hidden bg-brass px-5 py-3 text-[11px] uppercase tracking-[0.2em] text-ivory transition-opacity hover:opacity-90 md:inline-block">Design Your Journey</Link>
-          <a href={WA} aria-label="Chat on WhatsApp" className="text-ivory/80 hover:text-brass"><WhatsAppIcon /></a>
-          <button onClick={() => setOpen(!open)} aria-label="Menu" className="flex flex-col gap-1.5 lg:hidden">
-            <span className="h-px w-6 bg-ivory" /><span className="h-px w-6 bg-ivory" />
-          </button>
-        </div>
-      </div>
-      {open && (
-        <div className="flex flex-col gap-6 border-t border-brass/30 px-6 py-8 text-sm uppercase tracking-[0.2em] text-ivory lg:hidden">
-          {links.map(([l, h]) => <a key={l} href={h} onClick={() => setOpen(false)}>{l}</a>)}
-          <Link to="/design-your-journey" className="bg-brass px-5 py-3 text-center text-xs">Design Your Journey</Link>
-        </div>
-      )}
-    </header>
-  );
 }
 
 function Hero() {
@@ -156,6 +106,7 @@ function Pillars() {
 }
 
 function Journeys() {
+  const { format } = useCurrency();
   return (
     <section id="circuits" className="scroll-mt-20 bg-ivory px-6 py-28">
       <div className="mx-auto max-w-7xl">
@@ -171,7 +122,7 @@ function Journeys() {
             <Link
               key={j.slug}
               to="/journeys/$slug"
-              params={{ slug: "everest-luxury-lodge-heli-trek" }}
+              params={{ slug: DETAIL_SLUG }}
               className={`reveal group relative block overflow-hidden ${i < 2 ? "lg:col-span-3" : "lg:col-span-2"}`}
               style={{ transitionDelay: `${(i % 3) * 120}ms` }}
             >
@@ -187,7 +138,7 @@ function Journeys() {
                   <h3 className="mt-2 text-2xl leading-tight md:text-3xl">{j.title}</h3>
                   <div className="mt-4 flex items-center justify-between border-t border-ivory/25 pt-4 text-xs tracking-wider text-ivory/80">
                     <span>{j.days} · Max {j.altitude}</span>
-                    <span className="font-serif text-lg text-ivory">From {j.from}</span>
+                    <span className="font-serif text-lg text-ivory">From {format(j.fromUsd)}</span>
                   </div>
                 </div>
               </div>
@@ -368,7 +319,7 @@ function Index() {
   useReveal();
   return (
     <main className="bg-ivory">
-      <Nav />
+      <SiteNav transparent />
       <Hero />
       <Pillars />
       <Divider />

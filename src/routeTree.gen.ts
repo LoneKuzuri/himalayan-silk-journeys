@@ -10,12 +10,25 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CircuitsRouteImport } from './routes/circuits'
 import { Route as DesignYourJourneyRouteImport } from './routes/design-your-journey'
+import { Route as TrustCenterRouteImport } from './routes/trust-center'
+import { Route as BrochureSlugRouteImport } from './routes/brochure.$slug'
 import { Route as JourneysSlugRouteImport } from './routes/journeys.$slug'
+import { Route as TrustCenterIndexRouteImport } from './routes/trust-center.index'
+import { Route as TrustCenterAccreditationsRouteImport } from './routes/trust-center.accreditations'
+import { Route as TrustCenterGuidesRouteImport } from './routes/trust-center.guides'
+import { Route as TrustCenterSafetyRouteImport } from './routes/trust-center.safety'
+import { Route as TrustCenterSustainabilityRouteImport } from './routes/trust-center.sustainability'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CircuitsRoute = CircuitsRouteImport.update({
+  id: '/circuits',
+  path: '/circuits',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DesignYourJourneyRoute = DesignYourJourneyRouteImport.update({
@@ -23,39 +36,135 @@ const DesignYourJourneyRoute = DesignYourJourneyRouteImport.update({
   path: '/design-your-journey',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TrustCenterRoute = TrustCenterRouteImport.update({
+  id: '/trust-center',
+  path: '/trust-center',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BrochureSlugRoute = BrochureSlugRouteImport.update({
+  id: '/brochure/$slug',
+  path: '/brochure/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const JourneysSlugRoute = JourneysSlugRouteImport.update({
   id: '/journeys/$slug',
   path: '/journeys/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TrustCenterIndexRoute = TrustCenterIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => TrustCenterRoute,
+} as any)
+const TrustCenterAccreditationsRoute =
+  TrustCenterAccreditationsRouteImport.update({
+    id: '/accreditations',
+    path: '/accreditations',
+    getParentRoute: () => TrustCenterRoute,
+  } as any)
+const TrustCenterGuidesRoute = TrustCenterGuidesRouteImport.update({
+  id: '/guides',
+  path: '/guides',
+  getParentRoute: () => TrustCenterRoute,
+} as any)
+const TrustCenterSafetyRoute = TrustCenterSafetyRouteImport.update({
+  id: '/safety',
+  path: '/safety',
+  getParentRoute: () => TrustCenterRoute,
+} as any)
+const TrustCenterSustainabilityRoute =
+  TrustCenterSustainabilityRouteImport.update({
+    id: '/sustainability',
+    path: '/sustainability',
+    getParentRoute: () => TrustCenterRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/circuits': typeof CircuitsRoute
   '/design-your-journey': typeof DesignYourJourneyRoute
+  '/trust-center': typeof TrustCenterRouteWithChildren
+  '/brochure/$slug': typeof BrochureSlugRoute
   '/journeys/$slug': typeof JourneysSlugRoute
+  '/trust-center/accreditations': typeof TrustCenterAccreditationsRoute
+  '/trust-center/guides': typeof TrustCenterGuidesRoute
+  '/trust-center/safety': typeof TrustCenterSafetyRoute
+  '/trust-center/sustainability': typeof TrustCenterSustainabilityRoute
+  '/trust-center/': typeof TrustCenterIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/circuits': typeof CircuitsRoute
   '/design-your-journey': typeof DesignYourJourneyRoute
+  '/brochure/$slug': typeof BrochureSlugRoute
   '/journeys/$slug': typeof JourneysSlugRoute
+  '/trust-center/accreditations': typeof TrustCenterAccreditationsRoute
+  '/trust-center/guides': typeof TrustCenterGuidesRoute
+  '/trust-center/safety': typeof TrustCenterSafetyRoute
+  '/trust-center/sustainability': typeof TrustCenterSustainabilityRoute
+  '/trust-center': typeof TrustCenterIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/circuits': typeof CircuitsRoute
   '/design-your-journey': typeof DesignYourJourneyRoute
+  '/trust-center': typeof TrustCenterRouteWithChildren
+  '/brochure/$slug': typeof BrochureSlugRoute
   '/journeys/$slug': typeof JourneysSlugRoute
+  '/trust-center/accreditations': typeof TrustCenterAccreditationsRoute
+  '/trust-center/guides': typeof TrustCenterGuidesRoute
+  '/trust-center/safety': typeof TrustCenterSafetyRoute
+  '/trust-center/sustainability': typeof TrustCenterSustainabilityRoute
+  '/trust-center/': typeof TrustCenterIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/design-your-journey' | '/journeys/$slug'
+  fullPaths:
+    | '/'
+    | '/circuits'
+    | '/design-your-journey'
+    | '/trust-center'
+    | '/brochure/$slug'
+    | '/journeys/$slug'
+    | '/trust-center/accreditations'
+    | '/trust-center/guides'
+    | '/trust-center/safety'
+    | '/trust-center/sustainability'
+    | '/trust-center/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/design-your-journey' | '/journeys/$slug'
-  id: '__root__' | '/' | '/design-your-journey' | '/journeys/$slug'
+  to:
+    | '/'
+    | '/circuits'
+    | '/design-your-journey'
+    | '/brochure/$slug'
+    | '/journeys/$slug'
+    | '/trust-center/accreditations'
+    | '/trust-center/guides'
+    | '/trust-center/safety'
+    | '/trust-center/sustainability'
+    | '/trust-center'
+  id:
+    | '__root__'
+    | '/'
+    | '/circuits'
+    | '/design-your-journey'
+    | '/trust-center'
+    | '/brochure/$slug'
+    | '/journeys/$slug'
+    | '/trust-center/accreditations'
+    | '/trust-center/guides'
+    | '/trust-center/safety'
+    | '/trust-center/sustainability'
+    | '/trust-center/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CircuitsRoute: typeof CircuitsRoute
   DesignYourJourneyRoute: typeof DesignYourJourneyRoute
+  TrustCenterRoute: typeof TrustCenterRouteWithChildren
+  BrochureSlugRoute: typeof BrochureSlugRoute
   JourneysSlugRoute: typeof JourneysSlugRoute
 }
 
@@ -68,11 +177,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/circuits': {
+      id: '/circuits'
+      path: '/circuits'
+      fullPath: '/circuits'
+      preLoaderRoute: typeof CircuitsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/design-your-journey': {
       id: '/design-your-journey'
       path: '/design-your-journey'
       fullPath: '/design-your-journey'
       preLoaderRoute: typeof DesignYourJourneyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/trust-center': {
+      id: '/trust-center'
+      path: '/trust-center'
+      fullPath: '/trust-center'
+      preLoaderRoute: typeof TrustCenterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/brochure/$slug': {
+      id: '/brochure/$slug'
+      path: '/brochure/$slug'
+      fullPath: '/brochure/$slug'
+      preLoaderRoute: typeof BrochureSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/journeys/$slug': {
@@ -82,12 +212,70 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof JourneysSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/trust-center/': {
+      id: '/trust-center/'
+      path: '/'
+      fullPath: '/trust-center/'
+      preLoaderRoute: typeof TrustCenterIndexRouteImport
+      parentRoute: typeof TrustCenterRoute
+    }
+    '/trust-center/accreditations': {
+      id: '/trust-center/accreditations'
+      path: '/accreditations'
+      fullPath: '/trust-center/accreditations'
+      preLoaderRoute: typeof TrustCenterAccreditationsRouteImport
+      parentRoute: typeof TrustCenterRoute
+    }
+    '/trust-center/guides': {
+      id: '/trust-center/guides'
+      path: '/guides'
+      fullPath: '/trust-center/guides'
+      preLoaderRoute: typeof TrustCenterGuidesRouteImport
+      parentRoute: typeof TrustCenterRoute
+    }
+    '/trust-center/safety': {
+      id: '/trust-center/safety'
+      path: '/safety'
+      fullPath: '/trust-center/safety'
+      preLoaderRoute: typeof TrustCenterSafetyRouteImport
+      parentRoute: typeof TrustCenterRoute
+    }
+    '/trust-center/sustainability': {
+      id: '/trust-center/sustainability'
+      path: '/sustainability'
+      fullPath: '/trust-center/sustainability'
+      preLoaderRoute: typeof TrustCenterSustainabilityRouteImport
+      parentRoute: typeof TrustCenterRoute
+    }
   }
 }
 
+interface TrustCenterRouteChildren {
+  TrustCenterAccreditationsRoute: typeof TrustCenterAccreditationsRoute
+  TrustCenterGuidesRoute: typeof TrustCenterGuidesRoute
+  TrustCenterSafetyRoute: typeof TrustCenterSafetyRoute
+  TrustCenterSustainabilityRoute: typeof TrustCenterSustainabilityRoute
+  TrustCenterIndexRoute: typeof TrustCenterIndexRoute
+}
+
+const TrustCenterRouteChildren: TrustCenterRouteChildren = {
+  TrustCenterAccreditationsRoute: TrustCenterAccreditationsRoute,
+  TrustCenterGuidesRoute: TrustCenterGuidesRoute,
+  TrustCenterSafetyRoute: TrustCenterSafetyRoute,
+  TrustCenterSustainabilityRoute: TrustCenterSustainabilityRoute,
+  TrustCenterIndexRoute: TrustCenterIndexRoute,
+}
+
+const TrustCenterRouteWithChildren = TrustCenterRoute._addFileChildren(
+  TrustCenterRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CircuitsRoute: CircuitsRoute,
   DesignYourJourneyRoute: DesignYourJourneyRoute,
+  TrustCenterRoute: TrustCenterRouteWithChildren,
+  BrochureSlugRoute: BrochureSlugRoute,
   JourneysSlugRoute: JourneysSlugRoute,
 }
 export const routeTree = rootRouteImport

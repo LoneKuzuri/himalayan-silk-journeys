@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { z } from "zod";
 import { Slider } from "@/components/ui/slider";
 import { supabase } from "@/integrations/supabase/client";
@@ -42,9 +42,10 @@ function Chip({ on, onClick, children, big }: { on: boolean; onClick: () => void
 }
 
 function Q({ label, children }: { label: string; children: ReactNode }) {
+  const id = `q-${label.replace(/\W+/g, "-")}`;
   return (
-    <div>
-      <p className="mb-4 text-[11px] uppercase tracking-[0.3em] text-brass">{label}</p>
+    <div role="group" aria-labelledby={id}>
+      <p id={id} className="mb-4 text-[11px] uppercase tracking-[0.3em] text-brass">{label}</p>
       {children}
     </div>
   );
@@ -67,6 +68,12 @@ function Wizard() {
   const [error, setError] = useState("");
   const [sending, setSending] = useState(false);
   const [done, setDone] = useState(false);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const mounted = useRef(false);
+  useEffect(() => {
+    if (mounted.current) headingRef.current?.focus();
+    mounted.current = true;
+  }, [step, done]);
 
   const toggle = (arr: string[], set: (v: string[]) => void, v: string) => set(arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v]);
 
@@ -106,10 +113,10 @@ function Wizard() {
       </header>
 
       {done ? (
-        <section className="flex flex-1 flex-col items-center justify-center px-6 pb-20 text-center">
+        <section role="status" className="flex flex-1 flex-col items-center justify-center px-6 pb-20 text-center">
           <div className="h-px w-16 bg-brass" />
           <p className="mt-8 text-[11px] uppercase tracking-[0.35em] text-brass">Thank you, {contact.name.split(" ")[0]}</p>
-          <h1 className="mt-6 max-w-3xl text-4xl leading-tight md:text-6xl">Your senior travel designer will send a tailored proposal within 12 hours.</h1>
+          <h1 ref={headingRef} tabIndex={-1} className="mt-6 max-w-3xl outline-none text-4xl leading-tight md:text-6xl">Your senior travel designer will send a tailored proposal within 12 hours.</h1>
           <div className="mt-12 flex flex-col gap-4 sm:flex-row">
             <a href={CALENDLY} target="_blank" rel="noreferrer" className="bg-brass px-8 py-4 text-[11px] uppercase tracking-[0.25em] text-ivory">Schedule a Video Call</a>
             <a href={waLink("Hello, I've just submitted a bespoke journey request.")} className="inline-flex items-center justify-center gap-2 border border-brass px-8 py-4 text-[11px] uppercase tracking-[0.25em] text-brass">
@@ -124,18 +131,20 @@ function Wizard() {
               <span>Step {step + 1} of 4</span>
               <span className="text-brass">{["Style", "Details", "Comfort", "Contact"][step]}</span>
             </div>
-            <div className="mt-3 grid grid-cols-4 gap-2">
+            <div className="mt-3 grid grid-cols-4 gap-2" role="progressbar" aria-label="Journey builder progress" aria-valuemin={1} aria-valuemax={4} aria-valuenow={step + 1} aria-valuetext={`Step ${step + 1} of 4`}>
               {steps.map((_, i) => <div key={i} className={`h-px transition-colors duration-500 ${i <= step ? "bg-brass" : "bg-ivory/15"}`} />)}
             </div>
           </div>
 
           <section key={step} className="mx-auto w-full max-w-3xl flex-1 animate-in fade-in slide-in-from-bottom-4 px-6 py-14 duration-700">
-            <h1 className="text-4xl leading-tight md:text-6xl">{steps[step]!.title}</h1>
+            <h1 ref={headingRef} tabIndex={-1} className="text-4xl leading-tight outline-none md:text-6xl">
+              <span className="sr-only">Step {step + 1} of 4: </span>{steps[step]!.title}
+            </h1>
             <p className="mt-3 text-ivory/55">{steps[step]!.sub}</p>
 
             <div className="mt-12 space-y-10">
               {step === 0 && (
-                <div className="grid gap-3 sm:grid-cols-2">
+                <div role="group" aria-label="Travel styles, select all that apply" className="grid gap-3 sm:grid-cols-2">
                   {STYLES.map((s) => <Chip big key={s} on={styles.includes(s)} onClick={() => toggle(styles, setStyles, s)}>{s}</Chip>)}
                 </div>
               )}
@@ -143,7 +152,7 @@ function Wizard() {
               {step === 1 && (
                 <>
                   <Q label={`Duration · ${duration[0]}–${duration[1]} days`}>
-                    <Slider min={3} max={21} step={1} value={duration} onValueChange={setDuration} className="py-3" />
+                    <Slider thumbLabels={["Minimum days", "Maximum days"]} min={3} max={21} step={1} value={duration} onValueChange={setDuration} className="py-3" />
                   </Q>
                   <Q label="Preferred month">
                     <div className="flex flex-wrap gap-2">{MONTHS.map((m) => <Chip key={m} on={month === m} onClick={() => setMonth(m)}>{m}</Chip>)}</div>
@@ -151,7 +160,7 @@ function Wizard() {
                   <Q label="Party size">
                     <div className="flex items-center gap-6">
                       <button type="button" aria-label="Fewer" onClick={() => setParty(Math.max(1, party - 1))} className="h-11 w-11 border border-ivory/25 text-xl">−</button>
-                      <span className="w-10 text-center font-serif text-4xl">{party}</span>
+                      <span className="w-10 text-center font-serif text-4xl" aria-live="polite" aria-label={`${party} guests`}>{party}</span>
                       <button type="button" aria-label="More" onClick={() => setParty(Math.min(30, party + 1))} className="h-11 w-11 border border-ivory/25 text-xl">+</button>
                     </div>
                   </Q>
@@ -183,14 +192,14 @@ function Wizard() {
 
               {step === 3 && (
                 <div className="space-y-6">
-                  <input className={input} placeholder="Full name" maxLength={100} value={contact.name} onChange={(e) => setContact({ ...contact, name: e.target.value })} />
-                  <input className={input} type="email" placeholder="Email" maxLength={255} value={contact.email} onChange={(e) => setContact({ ...contact, email: e.target.value })} />
-                  <input className={input} placeholder="WhatsApp number" maxLength={30} value={contact.whatsapp} onChange={(e) => setContact({ ...contact, whatsapp: e.target.value })} />
-                  <textarea className={input} rows={3} placeholder="Trip notes (optional)" maxLength={2000} value={contact.notes} onChange={(e) => setContact({ ...contact, notes: e.target.value })} />
+                  <input className={input} aria-label="Full name" autoComplete="name" placeholder="Full name" maxLength={100} value={contact.name} onChange={(e) => setContact({ ...contact, name: e.target.value })} />
+                  <input className={input} type="email" aria-label="Email" autoComplete="email" placeholder="Email" maxLength={255} value={contact.email} onChange={(e) => setContact({ ...contact, email: e.target.value })} />
+                  <input className={input} aria-label="WhatsApp number" autoComplete="tel" placeholder="WhatsApp number" maxLength={30} value={contact.whatsapp} onChange={(e) => setContact({ ...contact, whatsapp: e.target.value })} />
+                  <textarea className={input} rows={3} aria-label="Trip notes (optional)" placeholder="Trip notes (optional)" maxLength={2000} value={contact.notes} onChange={(e) => setContact({ ...contact, notes: e.target.value })} />
                 </div>
               )}
             </div>
-            {error && <p className="mt-8 text-sm text-destructive">{error}</p>}
+            {error && <p role="alert" className="mt-8 text-sm text-destructive">{error}</p>}
           </section>
 
           <footer className="border-t border-ivory/10">
