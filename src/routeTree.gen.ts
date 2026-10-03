@@ -10,7 +10,9 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CircuitsRouteImport } from './routes/circuits'
 import { Route as DesignYourJourneyRouteImport } from './routes/design-your-journey'
+import { Route as BrochureSlugRouteImport } from './routes/brochure.$slug'
 import { Route as JourneysSlugRouteImport } from './routes/journeys.$slug'
 
 const IndexRoute = IndexRouteImport.update({
@@ -18,9 +20,19 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CircuitsRoute = CircuitsRouteImport.update({
+  id: '/circuits',
+  path: '/circuits',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DesignYourJourneyRoute = DesignYourJourneyRouteImport.update({
   id: '/design-your-journey',
   path: '/design-your-journey',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BrochureSlugRoute = BrochureSlugRouteImport.update({
+  id: '/brochure/$slug',
+  path: '/brochure/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const JourneysSlugRoute = JourneysSlugRouteImport.update({
@@ -31,31 +43,55 @@ const JourneysSlugRoute = JourneysSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/circuits': typeof CircuitsRoute
   '/design-your-journey': typeof DesignYourJourneyRoute
+  '/brochure/$slug': typeof BrochureSlugRoute
   '/journeys/$slug': typeof JourneysSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/circuits': typeof CircuitsRoute
   '/design-your-journey': typeof DesignYourJourneyRoute
+  '/brochure/$slug': typeof BrochureSlugRoute
   '/journeys/$slug': typeof JourneysSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/circuits': typeof CircuitsRoute
   '/design-your-journey': typeof DesignYourJourneyRoute
+  '/brochure/$slug': typeof BrochureSlugRoute
   '/journeys/$slug': typeof JourneysSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/design-your-journey' | '/journeys/$slug'
+  fullPaths:
+    | '/'
+    | '/circuits'
+    | '/design-your-journey'
+    | '/brochure/$slug'
+    | '/journeys/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/design-your-journey' | '/journeys/$slug'
-  id: '__root__' | '/' | '/design-your-journey' | '/journeys/$slug'
+  to:
+    | '/'
+    | '/circuits'
+    | '/design-your-journey'
+    | '/brochure/$slug'
+    | '/journeys/$slug'
+  id:
+    | '__root__'
+    | '/'
+    | '/circuits'
+    | '/design-your-journey'
+    | '/brochure/$slug'
+    | '/journeys/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CircuitsRoute: typeof CircuitsRoute
   DesignYourJourneyRoute: typeof DesignYourJourneyRoute
+  BrochureSlugRoute: typeof BrochureSlugRoute
   JourneysSlugRoute: typeof JourneysSlugRoute
 }
 
@@ -68,11 +104,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/circuits': {
+      id: '/circuits'
+      path: '/circuits'
+      fullPath: '/circuits'
+      preLoaderRoute: typeof CircuitsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/design-your-journey': {
       id: '/design-your-journey'
       path: '/design-your-journey'
       fullPath: '/design-your-journey'
       preLoaderRoute: typeof DesignYourJourneyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/brochure/$slug': {
+      id: '/brochure/$slug'
+      path: '/brochure/$slug'
+      fullPath: '/brochure/$slug'
+      preLoaderRoute: typeof BrochureSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/journeys/$slug': {
@@ -87,7 +137,9 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CircuitsRoute: CircuitsRoute,
   DesignYourJourneyRoute: DesignYourJourneyRoute,
+  BrochureSlugRoute: BrochureSlugRoute,
   JourneysSlugRoute: JourneysSlugRoute,
 }
 export const routeTree = rootRouteImport
