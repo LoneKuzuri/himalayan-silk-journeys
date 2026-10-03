@@ -56,10 +56,10 @@ function Circuits() {
         <p className="text-[11px] uppercase tracking-[0.35em] text-brass">Circuits</p>
         <h1 className="mt-4 text-5xl md:text-7xl">Every journey, privately yours</h1>
       </header>
-      <div className="mx-auto max-w-7xl space-y-5 border-y border-brass/40 px-6 py-8">
+      <div aria-label="Filter circuits" role="region" className="mx-auto max-w-7xl space-y-5 border-y border-brass/40 px-6 py-8">
         {rows.map(([label, opts, val, set]) => (
-          <div key={label} className="flex flex-col gap-3 md:flex-row md:items-center">
-            <p className="w-32 shrink-0 text-[10px] uppercase tracking-[0.3em] text-muted-foreground">{label}</p>
+          <div key={label} role="group" aria-labelledby={`f-${label}`} className="flex flex-col gap-3 md:flex-row md:items-center">
+            <p id={`f-${label}`} className="w-32 shrink-0 text-[10px] uppercase tracking-[0.3em] text-muted-foreground">{label}</p>
             <div className="flex flex-wrap gap-2">
               <Chip on={val === null} onClick={() => set(null)} label="All" />
               {opts.map((o) => <Chip key={o} on={val === o} onClick={() => set(val === o ? null : o)} label={o} />)}
@@ -68,7 +68,7 @@ function Circuits() {
         ))}
       </div>
       <main className="mx-auto max-w-7xl px-6 py-16">
-        <p className="mb-8 text-sm text-muted-foreground">{list.length} {list.length === 1 ? "journey" : "journeys"}</p>
+        <p className="mb-8 text-sm text-muted-foreground" role="status" aria-live="polite">{list.length} {list.length === 1 ? "journey" : "journeys"}</p>
         {list.length === 0 ? (
           <div className="py-20 text-center">
             <p className="font-serif text-3xl">No circuit matches every filter.</p>

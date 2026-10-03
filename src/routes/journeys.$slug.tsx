@@ -117,7 +117,7 @@ function BookingPanel() {
 
   if (status === "done")
     return (
-      <div className="py-10 text-center">
+      <div role="status" className="py-10 text-center">
         <div className="mx-auto h-px w-12 bg-brass" />
         <h3 className="mt-6 text-3xl">Thank you</h3>
         <p className="mt-4 text-sm text-muted-foreground">Your request has been received. A senior journey designer will respond personally within 12 hours.</p>
@@ -134,22 +134,22 @@ function BookingPanel() {
       <div className="grid grid-cols-2 gap-5">
         <label><span className={label}>Departure</span><input type="date" value={date} onChange={(e) => setDate(e.target.value)} className={field} /></label>
         <div>
-          <span className={label}>Guests</span>
+          <span className={label} id="guests-label">Guests</span>
           <div className="flex items-center justify-between border-b border-border py-1.5">
             <button type="button" aria-label="Fewer guests" onClick={() => setGuests(Math.max(1, guests - 1))} className="h-7 w-7 border border-border">−</button>
-            <span className="text-sm">{guests}</span>
+            <span className="text-sm" aria-live="polite" aria-label={`${guests} guests`}>{guests}</span>
             <button type="button" aria-label="More guests" onClick={() => setGuests(Math.min(20, guests + 1))} className="h-7 w-7 border border-border">+</button>
           </div>
         </div>
       </div>
       <p className="pt-2 font-serif text-xl">Request Custom Quote</p>
-      <input name="name" placeholder="Full name" className={field} maxLength={100} />
-      <input name="email" type="email" placeholder="Email" className={field} maxLength={255} />
-      <input name="whatsapp" placeholder="WhatsApp number" className={field} maxLength={30} />
-      <input name="preferred_dates" placeholder="Preferred dates or flexibility" className={field} maxLength={200} />
-      <input name="dietary_needs" placeholder="Dietary needs" className={field} maxLength={500} />
-      <textarea name="special_requests" placeholder="Special requests" rows={3} className={field} maxLength={2000} />
-      {error && <p className="text-sm text-destructive">{error}</p>}
+      <input name="name" aria-label="Full name" autoComplete="name" placeholder="Full name" className={field} maxLength={100} />
+      <input name="email" type="email" aria-label="Email" autoComplete="email" placeholder="Email" className={field} maxLength={255} />
+      <input name="whatsapp" aria-label="WhatsApp number" autoComplete="tel" placeholder="WhatsApp number" className={field} maxLength={30} />
+      <input name="preferred_dates" aria-label="Preferred dates or flexibility" placeholder="Preferred dates or flexibility" className={field} maxLength={200} />
+      <input name="dietary_needs" aria-label="Dietary needs" placeholder="Dietary needs" className={field} maxLength={500} />
+      <textarea name="special_requests" aria-label="Special requests" placeholder="Special requests" rows={3} className={field} maxLength={2000} />
+      {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
       <button disabled={status === "sending"} className="w-full bg-charcoal py-4 text-[11px] uppercase tracking-[0.25em] text-ivory transition-colors hover:bg-brass disabled:opacity-60">
         {status === "sending" ? "Sending…" : "Request Custom Quote"}
       </button>
@@ -164,6 +164,12 @@ function TourPage() {
   const { format } = useCurrency();
   const [scrolled, setScrolled] = useState(false);
   const [sheet, setSheet] = useState(false);
+  useEffect(() => {
+    if (!sheet) return;
+    const k = (e: KeyboardEvent) => e.key === "Escape" && setSheet(false);
+    window.addEventListener("keydown", k);
+    return () => window.removeEventListener("keydown", k);
+  }, [sheet]);
   useEffect(() => {
     const f = () => setScrolled(window.scrollY > 600);
     f();
@@ -297,9 +303,9 @@ function TourPage() {
       </div>
       {sheet && (
         <div className="fixed inset-0 z-[60] lg:hidden">
-          <div className="absolute inset-0 bg-charcoal/60" onClick={() => setSheet(false)} />
-          <div className="absolute inset-x-0 bottom-0 max-h-[90svh] overflow-y-auto bg-ivory p-6">
-            <button onClick={() => setSheet(false)} className="mb-4 ml-auto block text-[11px] uppercase tracking-[0.2em] text-muted-foreground">Close</button>
+          <div aria-hidden className="absolute inset-0 bg-charcoal/60" onClick={() => setSheet(false)} />
+          <div role="dialog" aria-modal="true" aria-label="Request a custom quote" className="absolute inset-x-0 bottom-0 max-h-[90svh] overflow-y-auto bg-ivory p-6">
+            <button autoFocus onClick={() => setSheet(false)} className="mb-4 ml-auto block text-[11px] uppercase tracking-[0.2em] text-muted-foreground">Close</button>
             <BookingPanel />
           </div>
         </div>
