@@ -8,6 +8,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { journeys } from "@/lib/journeys";
 import { everestDays, included, excluded } from "@/lib/tour-everest";
 import { WhatsAppIcon, waLink } from "@/components/WhatsAppIcon";
+import { useCurrency } from "@/lib/currency";
+import { CurrencySelect } from "@/components/SiteNav";
 import heroImg from "@/assets/everest-hero.jpg";
 
 const EVEREST = journeys[0]!;
@@ -29,6 +31,7 @@ const facts = [
 ];
 
 function SummaryBar({ show }: { show: boolean }) {
+  const { format } = useCurrency();
   return (
     <div className={`fixed inset-x-0 top-0 z-50 bg-charcoal/95 text-ivory backdrop-blur transition-transform duration-500 ${show ? "translate-y-0" : "-translate-y-full"}`}>
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-6">
@@ -40,8 +43,9 @@ function SummaryBar({ show }: { show: boolean }) {
           </div>
         </div>
         <div className="flex shrink-0 items-center gap-5">
-          <span className="hidden font-serif text-lg sm:inline">From {EVEREST.from}</span>
-          <a href="#" className="bg-brass px-4 py-2.5 text-[10px] uppercase tracking-[0.2em] text-ivory">Download PDF Brochure</a>
+          <span className="hidden font-serif text-lg sm:inline">From {format(EVEREST.fromUsd)}</span>
+          <CurrencySelect className="hidden text-ivory/80 md:block" />
+          <Link to="/journeys/$slug/brochure" params={{ slug: EVEREST.slug }} target="_blank" className="bg-brass px-4 py-2.5 text-[10px] uppercase tracking-[0.2em] text-ivory">Download PDF Brochure</Link>
         </div>
       </div>
     </div>
@@ -89,6 +93,7 @@ const field = "w-full border-b border-border bg-transparent py-2.5 text-sm outli
 const label = "block text-[10px] uppercase tracking-[0.25em] text-brass";
 
 function BookingPanel() {
+  const { format } = useCurrency();
   const [guests, setGuests] = useState(2);
   const [date, setDate] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "done">("idle");
@@ -123,7 +128,7 @@ function BookingPanel() {
   return (
     <form onSubmit={submit} className="space-y-5">
       <div className="flex items-baseline justify-between">
-        <p className="font-serif text-3xl">From {EVEREST.from}</p>
+        <p className="font-serif text-3xl">From {format(EVEREST.fromUsd)}</p>
         <span className="text-xs text-muted-foreground">per guest</span>
       </div>
       <div className="grid grid-cols-2 gap-5">
@@ -156,6 +161,7 @@ function BookingPanel() {
 }
 
 function TourPage() {
+  const { format } = useCurrency();
   const [scrolled, setScrolled] = useState(false);
   const [sheet, setSheet] = useState(false);
   useEffect(() => {
@@ -286,7 +292,7 @@ function TourPage() {
       </div>
 
       <div className="fixed inset-x-0 bottom-0 z-40 flex items-center justify-between border-t border-brass/40 bg-ivory px-6 py-4 lg:hidden">
-        <p className="font-serif text-xl">From {EVEREST.from}</p>
+        <p className="font-serif text-xl">From {format(EVEREST.fromUsd)}</p>
         <button onClick={() => setSheet(true)} className="bg-charcoal px-6 py-3 text-[11px] uppercase tracking-[0.2em] text-ivory">Request Quote</button>
       </div>
       {sheet && (

@@ -9,18 +9,28 @@ export type Journey = {
   title: string;
   region: string;
   days: string;
+  minDays: number;
+  maxDays: number;
   altitude: string;
   grade: string;
-  from: string;
+  fromUsd: number;
   heli: boolean;
   image: string;
   line: string;
+  styles: string[];
+  months: string[];
 };
 
+export const STYLES = ["Luxury Trekking", "Heli Expeditions", "Culture & Heritage", "Wildlife Safari", "Wellness Retreat"];
+export const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+/** All tour cards currently open the Everest template until other circuits get their own detail data. */
+export const DETAIL_SLUG = "everest-luxury-lodge-heli-trek";
+
 export const journeys: Journey[] = [
-  { slug: "everest-luxury-lodge-heli-trek", title: "Everest Luxury Lodge & Heli Trek", region: "Khumbu", days: "7–10 days", altitude: "3,880 m", grade: "Comfort Grade I", from: "$8,950", heli: true, image: everest, line: "Wake to sunrise over Ama Dablam from your heated suite." },
-  { slug: "annapurna-foothills-luxury-circuit", title: "Annapurna Foothills Luxury Circuit", region: "Gandaki", days: "6–8 days", altitude: "2,100 m", grade: "Comfort Grade I", from: "$5,450", heli: false, image: annapurna, line: "Gentle ridgeline walks between boutique terraced lodges." },
-  { slug: "upper-mustang-heli-4wd-expedition", title: "Upper Mustang Private Heli & 4WD Expedition", region: "Mustang", days: "8–10 days", altitude: "3,840 m", grade: "Comfort Grade II", from: "$11,800", heli: true, image: mustang, line: "The forbidden kingdom, reached by air and private vehicle." },
-  { slug: "royal-chitwan-wildlife-safari", title: "Royal Chitwan Luxury Wildlife Safari", region: "Terai", days: "4–5 days", altitude: "150 m", grade: "Comfort Grade I", from: "$3,900", heli: false, image: chitwan, line: "Dawn tracking with naturalists, evenings in a riverside villa." },
-  { slug: "kathmandu-heritage-wellness-retreat", title: "Kathmandu Valley Heritage & Wellness Retreat", region: "Kathmandu", days: "4–6 days", altitude: "1,400 m", grade: "Comfort Grade I", from: "$3,200", heli: false, image: kathmandu, line: "Private temple access, Newari cuisine and restorative spa rituals." },
+  { slug: "everest-luxury-lodge-heli-trek", title: "Everest Luxury Lodge & Heli Trek", region: "Everest", days: "7–10 days", minDays: 7, maxDays: 10, altitude: "3,880 m", grade: "Comfort Grade I", fromUsd: 8950, heli: true, image: everest, line: "Wake to sunrise over Ama Dablam from your heated suite.", styles: ["Luxury Trekking", "Heli Expeditions"], months: ["Mar", "Apr", "May", "Oct", "Nov", "Dec"] },
+  { slug: "annapurna-foothills-luxury-circuit", title: "Annapurna Foothills Luxury Circuit", region: "Annapurna", days: "6–8 days", minDays: 6, maxDays: 8, altitude: "2,100 m", grade: "Comfort Grade I", fromUsd: 5450, heli: false, image: annapurna, line: "Gentle ridgeline walks between boutique terraced lodges.", styles: ["Luxury Trekking", "Wellness Retreat"], months: ["Feb", "Mar", "Apr", "Oct", "Nov", "Dec"] },
+  { slug: "upper-mustang-heli-4wd-expedition", title: "Upper Mustang Private Heli & 4WD Expedition", region: "Mustang", days: "8–10 days", minDays: 8, maxDays: 10, altitude: "3,840 m", grade: "Comfort Grade II", fromUsd: 11800, heli: true, image: mustang, line: "The forbidden kingdom, reached by air and private vehicle.", styles: ["Heli Expeditions", "Culture & Heritage"], months: ["May", "Jun", "Jul", "Aug", "Sep", "Oct"] },
+  { slug: "royal-chitwan-wildlife-safari", title: "Royal Chitwan Luxury Wildlife Safari", region: "Chitwan", days: "4–5 days", minDays: 4, maxDays: 5, altitude: "150 m", grade: "Comfort Grade I", fromUsd: 3900, heli: false, image: chitwan, line: "Dawn tracking with naturalists, evenings in a riverside villa.", styles: ["Wildlife Safari"], months: ["Oct", "Nov", "Dec", "Jan", "Feb", "Mar", "Apr"] },
+  { slug: "kathmandu-heritage-wellness-retreat", title: "Kathmandu Valley Heritage & Wellness Retreat", region: "Kathmandu", days: "4–6 days", minDays: 4, maxDays: 6, altitude: "1,400 m", grade: "Comfort Grade I", fromUsd: 3200, heli: false, image: kathmandu, line: "Private temple access, Newari cuisine and restorative spa rituals.", styles: ["Culture & Heritage", "Wellness Retreat"], months: MONTHS },
 ];
