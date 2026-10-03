@@ -45,7 +45,7 @@ function SummaryBar({ show }: { show: boolean }) {
         <div className="flex shrink-0 items-center gap-5">
           <span className="hidden font-serif text-lg sm:inline">From {format(EVEREST.fromUsd)}</span>
           <CurrencySelect className="hidden text-ivory/80 md:block" />
-          <Link to="/journeys/$slug/brochure" params={{ slug: EVEREST.slug }} target="_blank" className="bg-brass px-4 py-2.5 text-[10px] uppercase tracking-[0.2em] text-ivory">Download PDF Brochure</Link>
+          <Link to="/brochure/$slug" params={{ slug: EVEREST.slug }} target="_blank" className="bg-brass px-4 py-2.5 text-[10px] uppercase tracking-[0.2em] text-ivory">Download PDF Brochure</Link>
         </div>
       </div>
     </div>
