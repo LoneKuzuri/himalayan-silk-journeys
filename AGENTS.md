@@ -8,3 +8,8 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Prices are stored in USD (`fromUsd`) and rendered via `useCurrency().format` from src/lib/currency.ts — never hardcode currency strings, so the switcher applies everywhere.
+- Shared site header lives in src/components/SiteNav.tsx; reuse it on new pages instead of hand-rolling nav.
+- Public inquiry forms insert directly with the browser client into insert-only tables (anon INSERT policy, no read access) — keeps submissions private without auth.
