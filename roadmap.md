@@ -2,3 +2,7 @@
 - [x] Homepage
 - [x] Everest tour detail page + tour_inquiries quote form
 - [x] Design Your Journey wizard + bespoke_trip_requests table
+- [ ] Trust Center (Safety, Guides, Sustainability, Accreditations)
+- [ ] Shared nav with currency switcher (USD/EUR/GBP/AUD, localStorage)
+- [ ] Circuits listing page with filter chips
+- [ ] Printable PDF brochure for tours
