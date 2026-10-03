@@ -45,7 +45,7 @@ export function SiteNav({ transparent = false }: { transparent?: boolean }) {
         </Link>
         <nav className="hidden items-center gap-9 text-[12px] uppercase tracking-[0.2em] lg:flex">
           {links.map((l) => (
-            <Link key={l.label} to={l.to} hash={"hash" in l ? l.hash : undefined} className="text-ivory/80 transition-colors hover:text-brass" activeProps={{ className: "text-brass" }} activeOptions={{ exact: l.to === "/" }}>{l.label}</Link>
+            <Link key={l.label} to={l.to} {..."hash" in l ? { hash: l.hash } : {}} className="text-ivory/80 transition-colors hover:text-brass" activeProps={{ className: "text-brass" }} activeOptions={{ exact: l.to === "/" }}>{l.label}</Link>
           ))}
         </nav>
         <div className="flex items-center gap-4">
@@ -59,7 +59,7 @@ export function SiteNav({ transparent = false }: { transparent?: boolean }) {
       </div>
       {open && (
         <div className="flex flex-col gap-6 border-t border-brass/30 px-6 py-8 text-sm uppercase tracking-[0.2em] text-ivory lg:hidden">
-          {links.map((l) => <Link key={l.label} to={l.to} hash={"hash" in l ? l.hash : undefined} onClick={() => setOpen(false)}>{l.label}</Link>)}
+          {links.map((l) => <Link key={l.label} to={l.to} {..."hash" in l ? { hash: l.hash } : {}} onClick={() => setOpen(false)}>{l.label}</Link>)}
           <CurrencySelect className="text-ivory sm:hidden" />
           <Link to="/design-your-journey" className="bg-brass px-5 py-3 text-center text-xs">Design Your Journey</Link>
         </div>
