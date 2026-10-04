@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { CURRENCIES, useCurrency, type Currency } from "@/lib/currency";
 import { WhatsAppIcon, waLink } from "@/components/WhatsAppIcon";
 
@@ -10,7 +10,7 @@ export function CurrencySelect({ className = "" }: { className?: string }) {
       aria-label="Currency"
       value={currency}
       onChange={(e) => setCurrency(e.target.value as Currency)}
-      className={`cursor-pointer bg-transparent text-[12px] tracking-[0.2em] outline-none ${className}`}
+      className={`cursor-pointer rounded-full border border-border bg-transparent px-3 py-2 text-sm font-semibold outline-none ${className}`}
     >
       {(Object.keys(CURRENCIES) as Currency[]).map((c) => (
         <option key={c} value={c} className="text-charcoal">{c} {CURRENCIES[c].symbol}</option>
@@ -21,47 +21,44 @@ export function CurrencySelect({ className = "" }: { className?: string }) {
 
 const links = [
   { label: "Circuits", to: "/circuits" },
-  { label: "Styles of Travel", to: "/", hash: "experience" },
+  { label: "Styles of Travel", to: "/", hash: "styles" },
   { label: "Trust Center", to: "/trust-center/safety" },
+  { label: "Design Your Journey", to: "/design-your-journey" },
 ] as const;
 
-export function SiteNav({ transparent = false }: { transparent?: boolean }) {
-  const [solid, setSolid] = useState(!transparent);
+/** Light cream header used on every page. `transparent` is kept for API compatibility. */
+export function SiteNav(_: { transparent?: boolean } = {}) {
   const [open, setOpen] = useState(false);
-  useEffect(() => {
-    if (!transparent) return;
-    const f = () => setSolid(window.scrollY > 40);
-    f();
-    window.addEventListener("scroll", f);
-    return () => window.removeEventListener("scroll", f);
-  }, [transparent]);
-
   return (
-    <header className={`${transparent ? "fixed" : "sticky"} inset-x-0 top-0 z-50 transition-colors duration-500 ${solid || open ? "bg-charcoal/95 backdrop-blur" : "bg-transparent"}`}>
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 text-ivory">
-        <Link to="/" className="leading-none">
-          <span className="font-serif text-2xl tracking-[0.18em]">HIMAVAT</span>
-          <span className="block text-[9px] uppercase tracking-[0.5em] text-brass">Journeys · Nepal</span>
+    <header className="sticky inset-x-0 top-0 z-50 border-b border-border bg-ivory/95 backdrop-blur">
+      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-6 px-6 text-charcoal">
+        <Link to="/" className="flex items-center gap-3 leading-none">
+          <span aria-hidden className="flex h-11 w-11 items-center justify-center rounded-full border border-brass/40 bg-sand">
+            <svg viewBox="0 0 24 24" className="h-5 w-5 text-charcoal" fill="currentColor"><path d="M2 19 9 7l4 6 2-3 7 9H2z" /></svg>
+          </span>
+          <span>
+            <span className="block font-serif text-2xl font-semibold tracking-tight">Himavat</span>
+            <span className="block text-[9px] font-bold uppercase tracking-[0.3em] text-muted-foreground">Journeys · Nepal</span>
+          </span>
         </Link>
-        <nav className="hidden items-center gap-9 text-[12px] uppercase tracking-[0.2em] lg:flex">
-          {links.map((l) => (
-            <Link key={l.label} to={l.to} {..."hash" in l ? { hash: l.hash } : {}} className="text-ivory/80 transition-colors hover:text-brass" activeProps={{ className: "text-brass" }} activeOptions={{ exact: l.to === "/" }}>{l.label}</Link>
+        <nav aria-label="Main" className="hidden items-center gap-8 text-[15px] font-semibold lg:flex">
+          {links.slice(0, 3).map((l) => (
+            <Link key={l.label} to={l.to} {..."hash" in l ? { hash: l.hash } : {}} className="text-charcoal/75 transition-colors hover:text-charcoal" activeProps={{ className: "!text-charcoal" }} activeOptions={{ exact: l.to === "/" }}>{l.label}</Link>
           ))}
         </nav>
-        <div className="flex items-center gap-4">
-          <CurrencySelect className="hidden text-ivory/80 sm:block" />
-          <Link to="/design-your-journey" className="hidden bg-brass px-5 py-3 text-[11px] uppercase tracking-[0.2em] text-ivory transition-opacity hover:opacity-90 md:inline-block">Design Your Journey</Link>
-          <a href={waLink()} aria-label="Chat on WhatsApp" className="text-ivory/80 hover:text-brass"><WhatsAppIcon /></a>
-          <button onClick={() => setOpen(!open)} aria-label="Menu" className="flex flex-col gap-1.5 lg:hidden">
-            <span className="h-px w-6 bg-ivory" /><span className="h-px w-6 bg-ivory" />
+        <div className="flex items-center gap-3">
+          <CurrencySelect className="hidden sm:block" />
+          <a href={waLink()} aria-label="Chat on WhatsApp" className="flex h-11 w-11 items-center justify-center rounded-full border border-border hover:bg-sand"><WhatsAppIcon /></a>
+          <Link to="/design-your-journey" className="hidden items-center gap-2 rounded-full bg-charcoal px-5 py-3 text-sm font-bold text-ivory transition-opacity hover:opacity-90 md:inline-flex">Design your journey <span aria-hidden>↗</span></Link>
+          <button onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open} className="flex h-11 w-11 flex-col items-center justify-center gap-1.5 rounded-full border border-border lg:hidden">
+            <span className="h-px w-5 bg-charcoal" /><span className="h-px w-5 bg-charcoal" />
           </button>
         </div>
       </div>
       {open && (
-        <div className="flex flex-col gap-6 border-t border-brass/30 px-6 py-8 text-sm uppercase tracking-[0.2em] text-ivory lg:hidden">
+        <div className="flex flex-col gap-5 border-t border-border px-6 py-8 font-semibold text-charcoal lg:hidden">
           {links.map((l) => <Link key={l.label} to={l.to} {..."hash" in l ? { hash: l.hash } : {}} onClick={() => setOpen(false)}>{l.label}</Link>)}
-          <CurrencySelect className="text-ivory sm:hidden" />
-          <Link to="/design-your-journey" className="bg-brass px-5 py-3 text-center text-xs">Design Your Journey</Link>
+          <CurrencySelect className="self-start sm:hidden" />
         </div>
       )}
     </header>

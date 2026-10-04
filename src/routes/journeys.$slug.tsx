@@ -45,7 +45,7 @@ function SummaryBar({ show }: { show: boolean }) {
         <div className="flex shrink-0 items-center gap-5">
           <span className="hidden font-serif text-lg sm:inline">From {format(EVEREST.fromUsd)}</span>
           <CurrencySelect className="hidden text-ivory/80 md:block" />
-          <Link to="/brochure/$slug" params={{ slug: EVEREST.slug }} target="_blank" className="bg-brass px-4 py-2.5 text-[10px] uppercase tracking-[0.2em] text-ivory">Download PDF Brochure</Link>
+          <Link to="/brochure/$slug" params={{ slug: EVEREST.slug }} target="_blank" className="bg-brass px-4 py-2.5 text-sm text-ivory rounded-full font-semibold">Download PDF Brochure</Link>
         </div>
       </div>
     </div>
@@ -150,10 +150,10 @@ function BookingPanel() {
       <input name="dietary_needs" aria-label="Dietary needs" placeholder="Dietary needs" className={field} maxLength={500} />
       <textarea name="special_requests" aria-label="Special requests" placeholder="Special requests" rows={3} className={field} maxLength={2000} />
       {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
-      <button disabled={status === "sending"} className="w-full bg-charcoal py-4 text-[11px] uppercase tracking-[0.25em] text-ivory transition-colors hover:bg-brass disabled:opacity-60">
+      <button disabled={status === "sending"} className="w-full bg-charcoal py-4 text-sm text-ivory transition-colors hover:bg-brass disabled:opacity-60 rounded-full font-semibold">
         {status === "sending" ? "Sending…" : "Request Custom Quote"}
       </button>
-      <a href={waLink(`Hello, I'd like to discuss ${EVEREST.title}.`)} className="flex w-full items-center justify-center gap-2 border border-brass py-3.5 text-[11px] uppercase tracking-[0.25em] text-brass">
+      <a href={waLink(`Hello, I'd like to discuss ${EVEREST.title}.`)} className="flex w-full items-center justify-center gap-2 border border-brass py-3.5 text-sm text-brass rounded-full font-semibold">
         <WhatsAppIcon className="h-4 w-4" /> Chat on WhatsApp
       </a>
     </form>
@@ -216,7 +216,7 @@ function TourPage() {
                     <div className="flex flex-1 flex-wrap items-baseline gap-x-5 gap-y-1 text-left">
                       <span className="w-14 text-[11px] uppercase tracking-[0.25em] text-brass">Day {d.day}</span>
                       <span className="font-serif text-xl md:text-2xl">{d.title}</span>
-                      {d.acclimatization && <span className="border border-brass px-2 py-0.5 text-[9px] uppercase tracking-[0.2em] text-brass">Acclimatization</span>}
+                      {d.acclimatization && <span className="border border-brass px-2 py-0.5 text-[9px] text-brass rounded-full font-semibold">Acclimatization</span>}
                     </div>
                   </AccordionTrigger>
                   <AccordionContent>
@@ -299,7 +299,7 @@ function TourPage() {
 
       <div className="fixed inset-x-0 bottom-0 z-40 flex items-center justify-between border-t border-brass/40 bg-ivory px-6 py-4 lg:hidden">
         <p className="font-serif text-xl">From {format(EVEREST.fromUsd)}</p>
-        <button onClick={() => setSheet(true)} className="bg-charcoal px-6 py-3 text-[11px] uppercase tracking-[0.2em] text-ivory">Request Quote</button>
+        <button onClick={() => setSheet(true)} className="bg-charcoal px-6 py-3 text-sm text-ivory rounded-full font-semibold">Request Quote</button>
       </div>
       {sheet && (
         <div className="fixed inset-0 z-[60] lg:hidden">

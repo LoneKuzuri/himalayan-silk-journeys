@@ -19,9 +19,11 @@
  */
 
 @theme inline {
-  --font-serif: "Cormorant Garamond", Georgia, serif;
-  --font-sans: "Jost", system-ui, sans-serif;
+  --font-serif: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-sans: "Nunito Sans", "Avenir Next", system-ui, sans-serif;
   --color-brass: var(--brass);
+  --color-sun: var(--sun);
+  --color-sand: var(--sand);
   --color-ivory: var(--ivory);
   --color-charcoal: var(--charcoal);
   --radius-sm: calc(var(--radius) - 4px);
@@ -67,10 +69,12 @@
 }
 
 :root {
-  --radius: 0rem;
-  --charcoal: oklch(0.195 0 0);
-  --ivory: oklch(0.977 0.008 80);
-  --brass: oklch(0.65 0.08 75);
+  --radius: 1.25rem;
+  --charcoal: oklch(0.33 0.05 165);
+  --ivory: oklch(0.979 0.009 95);
+  --brass: oklch(0.6 0.15 55);
+  --sun: oklch(0.78 0.15 68);
+  --sand: oklch(0.92 0.02 90);
   --background: var(--ivory);
   --foreground: var(--charcoal);
   --card: oklch(1 0 0);
@@ -79,15 +83,15 @@
   --popover-foreground: var(--charcoal);
   --primary: var(--brass);
   --primary-foreground: oklch(0.99 0.004 80);
-  --secondary: oklch(0.94 0.012 80);
+  --secondary: var(--sand);
   --secondary-foreground: var(--charcoal);
   --muted: oklch(0.94 0.012 80);
-  --muted-foreground: oklch(0.45 0.01 70);
+  --muted-foreground: oklch(0.47 0.02 165);
   --accent: oklch(0.94 0.012 80);
   --accent-foreground: var(--charcoal);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.88 0.015 80);
+  --border: oklch(0.89 0.015 95);
   --input: oklch(0.88 0.015 80);
   --ring: var(--brass);
   --chart-1: oklch(0.646 0.222 41.116);
@@ -152,8 +156,8 @@
 }
 
 @layer base {
-  body { font-family: var(--font-sans); font-weight: 300; }
-  h1, h2, h3, h4 { font-family: var(--font-serif); font-weight: 400; }
+  body { font-family: var(--font-sans); font-weight: 400; }
+  h1, h2, h3, h4 { font-family: var(--font-serif); font-weight: 500; letter-spacing: -0.02em; }
   html { scroll-behavior: smooth; }
 }
 
