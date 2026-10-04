@@ -30,7 +30,7 @@ function Brochure() {
   return (
     <main className="mx-auto max-w-3xl bg-background px-10 py-12 text-foreground print:p-0">
       <div className="mb-8 flex justify-end gap-3 print:hidden">
-        <button onClick={() => window.print()} className="bg-charcoal px-5 py-2.5 text-[11px] uppercase tracking-[0.2em] text-ivory">Save as PDF / Print</button>
+        <button onClick={() => window.print()} className="bg-charcoal px-5 py-2.5 text-sm text-ivory rounded-full font-semibold">Save as PDF / Print</button>
       </div>
       <header className="border-b border-brass pb-6">
         <p className="font-serif text-xl tracking-[0.18em]">HIMAVAT JOURNEYS</p>

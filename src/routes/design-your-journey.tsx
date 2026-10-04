@@ -118,8 +118,8 @@ function Wizard() {
           <p className="mt-8 text-[11px] uppercase tracking-[0.35em] text-brass">Thank you, {contact.name.split(" ")[0]}</p>
           <h1 ref={headingRef} tabIndex={-1} className="mt-6 max-w-3xl outline-none text-4xl leading-tight md:text-6xl">Your senior travel designer will send a tailored proposal within 12 hours.</h1>
           <div className="mt-12 flex flex-col gap-4 sm:flex-row">
-            <a href={CALENDLY} target="_blank" rel="noreferrer" className="bg-brass px-8 py-4 text-[11px] uppercase tracking-[0.25em] text-ivory">Schedule a Video Call</a>
-            <a href={waLink("Hello, I've just submitted a bespoke journey request.")} className="inline-flex items-center justify-center gap-2 border border-brass px-8 py-4 text-[11px] uppercase tracking-[0.25em] text-brass">
+            <a href={CALENDLY} target="_blank" rel="noreferrer" className="bg-brass px-8 py-4 text-sm text-ivory rounded-full font-semibold">Schedule a Video Call</a>
+            <a href={waLink("Hello, I've just submitted a bespoke journey request.")} className="inline-flex items-center justify-center gap-2 border border-brass px-8 py-4 text-sm text-brass rounded-full font-semibold">
               <WhatsAppIcon className="h-4 w-4" /> WhatsApp Us
             </a>
           </div>
@@ -206,7 +206,7 @@ function Wizard() {
             <div className="mx-auto flex max-w-3xl items-center justify-between px-6 py-6">
               <button type="button" onClick={() => { setError(""); setStep(step - 1); }} disabled={step === 0}
                 className="text-[11px] uppercase tracking-[0.25em] text-ivory/60 hover:text-brass disabled:invisible">← Back</button>
-              <button type="button" onClick={next} disabled={sending} className="bg-brass px-10 py-4 text-[11px] uppercase tracking-[0.25em] text-ivory disabled:opacity-60">
+              <button type="button" onClick={next} disabled={sending} className="bg-brass px-10 py-4 text-sm text-ivory disabled:opacity-60 rounded-full font-semibold">
                 {step === 3 ? (sending ? "Sending…" : "Submit Request") : "Continue"}
               </button>
             </div>

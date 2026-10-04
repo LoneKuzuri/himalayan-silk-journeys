@@ -81,8 +81,8 @@ function Circuits() {
                 <div className="relative aspect-[4/5] overflow-hidden">
                   <img src={j.image} alt={j.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-[1500ms] group-hover:scale-105" />
                   <div className="absolute left-4 top-4 flex gap-2">
-                    <span className="bg-charcoal/50 px-3 py-1 text-[10px] uppercase tracking-[0.2em] text-ivory backdrop-blur">{j.grade}</span>
-                    {j.heli && <span className="bg-brass px-3 py-1 text-[10px] uppercase tracking-[0.2em] text-ivory">Heli Included</span>}
+                    <span className="bg-charcoal/50 px-3 py-1 text-sm text-ivory backdrop-blur rounded-full font-semibold">{j.grade}</span>
+                    {j.heli && <span className="bg-brass px-3 py-1 text-sm text-ivory rounded-full font-semibold">Heli Included</span>}
                   </div>
                 </div>
                 <p className="mt-5 text-[10px] uppercase tracking-[0.3em] text-brass">{j.region} · {j.styles.join(" · ")}</p>

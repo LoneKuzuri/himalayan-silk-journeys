@@ -75,7 +75,7 @@ function Hero() {
               </select>
             </label>
           ))}
-          <button className="bg-charcoal px-8 py-5 text-[11px] uppercase tracking-[0.25em] text-ivory transition-colors hover:bg-brass">Explore</button>
+          <button className="bg-charcoal px-8 py-5 text-sm text-ivory transition-colors hover:bg-brass rounded-full font-semibold">Explore</button>
         </form>
       </div>
     </section>
@@ -130,8 +130,8 @@ function Journeys() {
                 <img src={j.image} alt={j.title} loading="lazy" width={1024} height={1280} className="h-full w-full object-cover transition-transform duration-[1500ms] group-hover:scale-105" />
                 <div className="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-charcoal/10 to-transparent" />
                 <div className="absolute left-5 top-5 flex flex-wrap gap-2">
-                  <span className="border border-ivory/50 bg-charcoal/30 px-3 py-1 text-[10px] uppercase tracking-[0.2em] text-ivory backdrop-blur">{j.grade}</span>
-                  {j.heli && <span className="bg-brass px-3 py-1 text-[10px] uppercase tracking-[0.2em] text-ivory">Heli Included</span>}
+                  <span className="border border-ivory/50 bg-charcoal/30 px-3 py-1 text-sm text-ivory backdrop-blur rounded-full font-semibold">{j.grade}</span>
+                  {j.heli && <span className="bg-brass px-3 py-1 text-sm text-ivory rounded-full font-semibold">Heli Included</span>}
                 </div>
                 <div className="absolute inset-x-0 bottom-0 p-6 text-ivory">
                   <p className="text-[10px] uppercase tracking-[0.3em] text-brass">{j.region}</p>
@@ -173,7 +173,7 @@ function Builder() {
             </div>
           ))}
         </div>
-        <Link to="/design-your-journey" className="reveal mt-20 inline-block border border-brass px-10 py-4 text-[11px] uppercase tracking-[0.3em] text-brass transition-colors hover:bg-brass hover:text-ivory">Begin the Journey Builder</Link>
+        <Link to="/design-your-journey" className="reveal mt-20 inline-block border border-brass px-10 py-4 text-sm text-brass transition-colors hover:bg-brass hover:text-ivory rounded-full font-semibold">Begin the Journey Builder</Link>
       </div>
     </section>
   );

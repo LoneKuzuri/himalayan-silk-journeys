@@ -50,7 +50,7 @@ export function SiteNav({ transparent = false }: { transparent?: boolean }) {
         </nav>
         <div className="flex items-center gap-4">
           <CurrencySelect className="hidden text-ivory/80 sm:block" />
-          <Link to="/design-your-journey" className="hidden bg-brass px-5 py-3 text-[11px] uppercase tracking-[0.2em] text-ivory transition-opacity hover:opacity-90 md:inline-block">Design Your Journey</Link>
+          <Link to="/design-your-journey" className="hidden bg-brass px-5 py-3 text-sm text-ivory transition-opacity hover:opacity-90 md:inline-block rounded-full font-semibold">Design Your Journey</Link>
           <a href={waLink()} aria-label="Chat on WhatsApp" className="text-ivory/80 hover:text-brass"><WhatsAppIcon /></a>
           <button onClick={() => setOpen(!open)} aria-label="Menu" className="flex flex-col gap-1.5 lg:hidden">
             <span className="h-px w-6 bg-ivory" /><span className="h-px w-6 bg-ivory" />
@@ -58,7 +58,7 @@ export function SiteNav({ transparent = false }: { transparent?: boolean }) {
         </div>
       </div>
       {open && (
-        <div className="flex flex-col gap-6 border-t border-brass/30 px-6 py-8 text-sm uppercase tracking-[0.2em] text-ivory lg:hidden">
+        <div className="flex flex-col gap-6 border-t border-brass/30 px-6 py-8 text-sm text-ivory lg:hidden rounded-full font-semibold">
           {links.map((l) => <Link key={l.label} to={l.to} {..."hash" in l ? { hash: l.hash } : {}} onClick={() => setOpen(false)}>{l.label}</Link>)}
           <CurrencySelect className="text-ivory sm:hidden" />
           <Link to="/design-your-journey" className="bg-brass px-5 py-3 text-center text-xs">Design Your Journey</Link>
