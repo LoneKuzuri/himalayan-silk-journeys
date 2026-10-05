@@ -71,3 +71,36 @@ export const landingMeta = (title: string, description: string) => ({
     { name: "twitter:card", content: "summary_large_image" },
   ],
 });
+
+/** Clean editorial page shell for content pages (FAQ, policies, guides). */
+export function EditorialPage({ eyebrow, title, intro, children, wide }: { eyebrow: string; title: string; intro?: string; children: ReactNode; wide?: boolean }) {
+  return (
+    <>
+      <header className="bg-sand px-6 pb-14 pt-20">
+        <div className={`mx-auto ${wide ? "max-w-6xl" : "max-w-3xl"}`}>
+          <p className="text-xs font-bold uppercase tracking-[0.25em]">{eyebrow}</p>
+          <h1 className="mt-4 text-5xl leading-tight md:text-6xl">{title}</h1>
+          {intro && <p className="mt-5 max-w-2xl text-lg text-muted-foreground">{intro}</p>}
+        </div>
+      </header>
+      <div className={`mx-auto px-6 py-16 ${wide ? "max-w-6xl" : "max-w-3xl"}`}>{children}</div>
+    </>
+  );
+}
+
+export function Prose({ children }: { children: ReactNode }) {
+  return <div className="space-y-5 text-[17px] leading-relaxed text-foreground/80 [&_h2]:mt-12 [&_h2]:text-3xl [&_h2]:text-foreground [&_h3]:mt-8 [&_h3]:text-xl [&_h3]:text-foreground [&_li]:ml-5 [&_li]:list-disc [&_li]:pl-1 [&_ul]:space-y-2 [&_ol>li]:list-decimal">{children}</div>;
+}
+
+export const pageMeta = (title: string, description: string, path: string, type = "website") => ({
+  meta: [
+    { title: `${title} | Himavat Journeys` },
+    { name: "description", content: description },
+    { property: "og:title", content: `${title} — Himavat Journeys` },
+    { property: "og:description", content: description },
+    { property: "og:type", content: type },
+    { property: "og:url", content: `https://himalayan-silk-journeys.lovable.app${path}` },
+    { name: "twitter:card", content: "summary_large_image" },
+  ],
+  links: [{ rel: "canonical", href: `https://himalayan-silk-journeys.lovable.app${path}` }],
+});
