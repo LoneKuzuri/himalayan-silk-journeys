@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { CURRENCIES, useCurrency, type Currency } from "@/lib/currency";
-import { WhatsAppIcon, waLink } from "@/components/WhatsAppIcon";
+import { WhatsAppIcon, waLink, waButtonClass } from "@/components/WhatsAppIcon";
 
 export function CurrencySelect({ className = "" }: { className?: string }) {
   const { currency, setCurrency } = useCurrency();
@@ -20,9 +20,13 @@ export function CurrencySelect({ className = "" }: { className?: string }) {
 }
 
 const links = [
-  { label: "Circuits", to: "/circuits" },
-  { label: "Styles of Travel", to: "/", hash: "styles" },
+  { label: "Circuits", to: "/destinations" },
+  { label: "Styles of Travel", to: "/styles" },
   { label: "Trust Center", to: "/trust-center/safety" },
+  { label: "Prepare", to: "/prepare" },
+  { label: "FAQ", to: "/faq" },
+  { label: "Video Call", to: "/video-call" },
+  { label: "Contact", to: "/contact" },
   { label: "Design Your Journey", to: "/design-your-journey" },
 ] as const;
 
@@ -41,23 +45,23 @@ export function SiteNav(_: { transparent?: boolean } = {}) {
             <span className="block text-[9px] font-bold uppercase tracking-[0.3em] text-muted-foreground">Journeys · Nepal</span>
           </span>
         </Link>
-        <nav aria-label="Main" className="hidden items-center gap-8 text-[15px] font-semibold lg:flex">
-          {links.slice(0, 3).map((l) => (
-            <Link key={l.label} to={l.to} {..."hash" in l ? { hash: l.hash } : {}} className="text-charcoal/75 transition-colors hover:text-charcoal" activeProps={{ className: "!text-charcoal" }} activeOptions={{ exact: l.to === "/" }}>{l.label}</Link>
+        <nav aria-label="Main" className="hidden items-center gap-5 text-[14px] font-semibold xl:flex">
+          {links.slice(0, 7).map((l) => (
+            <Link key={l.label} to={l.to} className="text-charcoal/75 transition-colors hover:text-charcoal" activeProps={{ className: "!text-charcoal" }} >{l.label}</Link>
           ))}
         </nav>
         <div className="flex items-center gap-3">
           <CurrencySelect className="hidden sm:block" />
-          <a href={waLink()} aria-label="Chat on WhatsApp" className="flex h-11 w-11 items-center justify-center rounded-full border border-border hover:bg-sand"><WhatsAppIcon /></a>
+          <a href={waLink()} aria-label="Chat on WhatsApp" target="_blank" rel="noreferrer" className={`${waButtonClass} h-11 w-11`}><WhatsAppIcon /></a>
           <Link to="/design-your-journey" className="hidden items-center gap-2 rounded-full bg-charcoal px-5 py-3 text-sm font-bold text-ivory transition-opacity hover:opacity-90 md:inline-flex">Design your journey <span aria-hidden>↗</span></Link>
-          <button onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open} className="flex h-11 w-11 flex-col items-center justify-center gap-1.5 rounded-full border border-border lg:hidden">
+          <button onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open} className="flex h-11 w-11 flex-col items-center justify-center gap-1.5 rounded-full border border-border xl:hidden">
             <span className="h-px w-5 bg-charcoal" /><span className="h-px w-5 bg-charcoal" />
           </button>
         </div>
       </div>
       {open && (
-        <div className="flex flex-col gap-5 border-t border-border px-6 py-8 font-semibold text-charcoal lg:hidden">
-          {links.map((l) => <Link key={l.label} to={l.to} {..."hash" in l ? { hash: l.hash } : {}} onClick={() => setOpen(false)}>{l.label}</Link>)}
+        <div className="flex flex-col gap-5 border-t border-border px-6 py-8 font-semibold text-charcoal xl:hidden">
+          {links.map((l) => <Link key={l.label} to={l.to} onClick={() => setOpen(false)}>{l.label}</Link>)}
           <CurrencySelect className="self-start sm:hidden" />
         </div>
       )}

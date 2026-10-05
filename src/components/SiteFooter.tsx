@@ -1,6 +1,9 @@
 import { Link } from "@tanstack/react-router";
 import { WhatsAppIcon, waLink } from "@/components/WhatsAppIcon";
+import { SITE } from "@/lib/site-config";
 import { destinations, travelStyles } from "@/lib/landings";
+
+export const POLICY_LINKS = [["terms", "Booking Terms"], ["cancellation", "Cancellation & Refunds"], ["weather", "Weather Contingency"], ["privacy", "Privacy Policy"]] as const;
 
 export function SiteFooter() {
   const h = "mb-4 text-xs font-bold uppercase tracking-[0.25em] text-sun";
@@ -24,10 +27,10 @@ export function SiteFooter() {
         </nav>
         <div className="space-y-2 text-sm">
           <p className={h}>Contact</p>
-          <p>Lazimpat, Kathmandu 44600, Nepal</p>
-          <p><a href="mailto:journeys@himavat.com" className="hover:text-ivory">journeys@himavat.com</a></p>
-          <p><a href="tel:+97714000000" className="hover:text-ivory">+977 1 400 0000</a></p>
-          <a href={waLink()} className="inline-flex items-center gap-2 hover:text-ivory"><WhatsAppIcon className="h-4 w-4" /> WhatsApp +977 980 000 0000</a>
+          {SITE.address.map((l) => <p key={l}>{l}</p>)}
+          <p><a href={`mailto:${SITE.email}`} className="hover:text-ivory">{SITE.email}</a></p>
+          <p><a href={`tel:${SITE.phone.replace(/\s/g, "")}`} className="hover:text-ivory">{SITE.phone}</a></p>
+          <a href={waLink()} className="inline-flex items-center gap-2 hover:text-ivory"><WhatsAppIcon className="h-4 w-4" /> WhatsApp {SITE.whatsappDisplay}</a>
         </div>
         <div className="space-y-2 text-sm">
           <p className={h}>Licenses</p>
@@ -36,15 +39,17 @@ export function SiteFooter() {
           <p>TAAN No. TAAN-M-1129</p>
           <Link to="/trust-center/accreditations" className="inline-block pt-2 font-bold text-ivory hover:text-sun">Verify us ↗</Link>
           <Link to="/trust-center/safety" className="block hover:text-ivory">Trust Center</Link>
+          <Link to="/faq" className="block hover:text-ivory">FAQ</Link>
+          <Link to="/prepare" className="block hover:text-ivory">Prepare for Your Journey</Link>
+          <Link to="/contact" className="block hover:text-ivory">Contact</Link>
+          <Link to="/video-call" className="block hover:text-ivory">Schedule a Video Call</Link>
         </div>
       </div>
       <div className="mx-auto mt-16 flex max-w-7xl flex-col justify-between gap-4 border-t border-ivory/15 pt-8 text-xs md:flex-row">
         <p>© 2026 Himavat Journeys Pvt. Ltd.</p>
-        <div className="flex gap-6">
-          <Link to="/legal/$slug" params={{ slug: "privacy" }} className="hover:text-ivory">Privacy</Link>
-          <Link to="/legal/$slug" params={{ slug: "terms" }} className="hover:text-ivory">Terms & Conditions</Link>
-          <Link to="/legal/$slug" params={{ slug: "booking-policy" }} className="hover:text-ivory">Booking Policy</Link>
-        </div>
+        <nav aria-label="Policies" className="flex flex-wrap gap-x-6 gap-y-2">
+          {POLICY_LINKS.map(([slug, label]) => <Link key={slug} to="/legal/$slug" params={{ slug }} className="hover:text-ivory">{label}</Link>)}
+        </nav>
       </div>
     </footer>
   );

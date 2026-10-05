@@ -23,7 +23,6 @@ const STYLES = ["Luxury Trekking", "Heli Expeditions", "Culture & Heritage", "Wi
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December", "Flexible"];
 const DIETS = ["None", "Vegetarian", "Vegan", "Gluten-free", "Dairy-free", "Halal", "Kosher", "Nut allergy"];
 const FITNESS = ["Leisurely", "Moderate", "Active", "Very fit"];
-const CALENDLY = "https://calendly.com/";
 
 const contactSchema = z.object({
   name: z.string().trim().min(1, "Please enter your name").max(100),
@@ -118,7 +117,7 @@ function Wizard() {
           <p className="mt-8 text-[11px] uppercase tracking-[0.35em] text-brass">Thank you, {contact.name.split(" ")[0]}</p>
           <h1 ref={headingRef} tabIndex={-1} className="mt-6 max-w-3xl outline-none text-4xl leading-tight md:text-6xl">Your senior travel designer will send a tailored proposal within 12 hours.</h1>
           <div className="mt-12 flex flex-col gap-4 sm:flex-row">
-            <a href={CALENDLY} target="_blank" rel="noreferrer" className="bg-brass px-8 py-4 text-sm text-ivory rounded-full font-semibold">Schedule a Video Call</a>
+            <Link to="/video-call" className="bg-brass px-8 py-4 text-sm text-ivory rounded-full font-semibold">Schedule a Video Call</Link>
             <a href={waLink("Hello, I've just submitted a bespoke journey request.")} className="inline-flex items-center justify-center gap-2 border border-brass px-8 py-4 text-sm text-brass rounded-full font-semibold">
               <WhatsAppIcon className="h-4 w-4" /> WhatsApp Us
             </a>

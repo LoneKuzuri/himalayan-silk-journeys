@@ -122,6 +122,7 @@ function BookingPanel() {
         <h3 className="mt-6 text-3xl">Thank you</h3>
         <p className="mt-4 text-sm text-muted-foreground">Your request has been received. A senior journey designer will respond personally within 12 hours.</p>
         <a href={waLink(`Hello, I just requested a quote for ${EVEREST.title}.`)} className="mt-8 inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-brass"><WhatsAppIcon className="h-4 w-4" /> Continue on WhatsApp</a>
+        <Link to="/video-call" className="mt-4 block text-sm font-bold underline">Schedule a video call</Link>
       </div>
     );
 
@@ -156,6 +157,17 @@ function BookingPanel() {
       <a href={waLink(`Hello, I'd like to discuss ${EVEREST.title}.`)} className="flex w-full items-center justify-center gap-2 border border-brass py-3.5 text-sm text-brass rounded-full font-semibold">
         <WhatsAppIcon className="h-4 w-4" /> Chat on WhatsApp
       </a>
+      <Link to="/video-call" className="flex w-full items-center justify-center rounded-full border border-charcoal py-3.5 text-sm font-semibold">Schedule a Video Call</Link>
+      <aside aria-labelledby="glance" className="rounded-2xl bg-sand p-5 text-sm">
+        <p id="glance" className="font-serif text-lg">Booking & Cancellation at a Glance</p>
+        <ul className="mt-2 space-y-1 text-muted-foreground">
+          <li>· 25% deposit secures your dates; balance due 60 days before departure</li>
+          <li>· 60+ days: full refund less US$250 admin fee</li>
+          <li>· 30–59 days: 50% refund · under 30 days: non-refundable</li>
+          <li>· Weather buffer day built into every itinerary</li>
+        </ul>
+        <Link to="/legal/$slug" params={{ slug: "cancellation" }} className="mt-3 inline-block font-bold underline">Read the full policy</Link>
+      </aside>
     </form>
   );
 }
