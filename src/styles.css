@@ -24,6 +24,7 @@
   --color-brass: var(--brass);
   --color-sun: var(--sun);
   --color-sand: var(--sand);
+  --color-whatsapp: var(--whatsapp);
   --color-ivory: var(--ivory);
   --color-charcoal: var(--charcoal);
   --radius-sm: calc(var(--radius) - 4px);
@@ -75,6 +76,7 @@
   --brass: oklch(0.6 0.15 55);
   --sun: oklch(0.78 0.15 68);
   --sand: oklch(0.92 0.02 90);
+  --whatsapp: oklch(0.55 0.15 150);
   --background: var(--ivory);
   --foreground: var(--charcoal);
   --card: oklch(1 0 0);
@@ -166,3 +168,7 @@
 @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
 
 :focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+
+@keyframes wa-pulse { 0%,100% { box-shadow: 0 0 0 0 color-mix(in oklch, var(--whatsapp) 45%, transparent); } 50% { box-shadow: 0 0 0 12px transparent; } }
+.wa-float { animation: wa-pulse 2.8s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .wa-float { animation: none; } }
