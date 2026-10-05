@@ -14,7 +14,12 @@ import { Route as CircuitsRouteImport } from './routes/circuits'
 import { Route as DesignYourJourneyRouteImport } from './routes/design-your-journey'
 import { Route as TrustCenterRouteImport } from './routes/trust-center'
 import { Route as BrochureSlugRouteImport } from './routes/brochure.$slug'
+import { Route as DestinationsIndexRouteImport } from './routes/destinations.index'
+import { Route as DestinationsSlugRouteImport } from './routes/destinations.$slug'
 import { Route as JourneysSlugRouteImport } from './routes/journeys.$slug'
+import { Route as LegalSlugRouteImport } from './routes/legal.$slug'
+import { Route as StylesIndexRouteImport } from './routes/styles.index'
+import { Route as StylesSlugRouteImport } from './routes/styles.$slug'
 import { Route as TrustCenterIndexRouteImport } from './routes/trust-center.index'
 import { Route as TrustCenterAccreditationsRouteImport } from './routes/trust-center.accreditations'
 import { Route as TrustCenterGuidesRouteImport } from './routes/trust-center.guides'
@@ -46,9 +51,34 @@ const BrochureSlugRoute = BrochureSlugRouteImport.update({
   path: '/brochure/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DestinationsIndexRoute = DestinationsIndexRouteImport.update({
+  id: '/destinations/',
+  path: '/destinations/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DestinationsSlugRoute = DestinationsSlugRouteImport.update({
+  id: '/destinations/$slug',
+  path: '/destinations/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const JourneysSlugRoute = JourneysSlugRouteImport.update({
   id: '/journeys/$slug',
   path: '/journeys/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LegalSlugRoute = LegalSlugRouteImport.update({
+  id: '/legal/$slug',
+  path: '/legal/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StylesIndexRoute = StylesIndexRouteImport.update({
+  id: '/styles/',
+  path: '/styles/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StylesSlugRoute = StylesSlugRouteImport.update({
+  id: '/styles/$slug',
+  path: '/styles/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TrustCenterIndexRoute = TrustCenterIndexRouteImport.update({
@@ -85,11 +115,16 @@ export interface FileRoutesByFullPath {
   '/design-your-journey': typeof DesignYourJourneyRoute
   '/trust-center': typeof TrustCenterRouteWithChildren
   '/brochure/$slug': typeof BrochureSlugRoute
+  '/destinations/$slug': typeof DestinationsSlugRoute
   '/journeys/$slug': typeof JourneysSlugRoute
+  '/legal/$slug': typeof LegalSlugRoute
+  '/styles/$slug': typeof StylesSlugRoute
   '/trust-center/accreditations': typeof TrustCenterAccreditationsRoute
   '/trust-center/guides': typeof TrustCenterGuidesRoute
   '/trust-center/safety': typeof TrustCenterSafetyRoute
   '/trust-center/sustainability': typeof TrustCenterSustainabilityRoute
+  '/destinations/': typeof DestinationsIndexRoute
+  '/styles/': typeof StylesIndexRoute
   '/trust-center/': typeof TrustCenterIndexRoute
 }
 export interface FileRoutesByTo {
@@ -97,11 +132,16 @@ export interface FileRoutesByTo {
   '/circuits': typeof CircuitsRoute
   '/design-your-journey': typeof DesignYourJourneyRoute
   '/brochure/$slug': typeof BrochureSlugRoute
+  '/destinations/$slug': typeof DestinationsSlugRoute
   '/journeys/$slug': typeof JourneysSlugRoute
+  '/legal/$slug': typeof LegalSlugRoute
+  '/styles/$slug': typeof StylesSlugRoute
   '/trust-center/accreditations': typeof TrustCenterAccreditationsRoute
   '/trust-center/guides': typeof TrustCenterGuidesRoute
   '/trust-center/safety': typeof TrustCenterSafetyRoute
   '/trust-center/sustainability': typeof TrustCenterSustainabilityRoute
+  '/destinations': typeof DestinationsIndexRoute
+  '/styles': typeof StylesIndexRoute
   '/trust-center': typeof TrustCenterIndexRoute
 }
 export interface FileRoutesById {
@@ -111,11 +151,16 @@ export interface FileRoutesById {
   '/design-your-journey': typeof DesignYourJourneyRoute
   '/trust-center': typeof TrustCenterRouteWithChildren
   '/brochure/$slug': typeof BrochureSlugRoute
+  '/destinations/$slug': typeof DestinationsSlugRoute
   '/journeys/$slug': typeof JourneysSlugRoute
+  '/legal/$slug': typeof LegalSlugRoute
+  '/styles/$slug': typeof StylesSlugRoute
   '/trust-center/accreditations': typeof TrustCenterAccreditationsRoute
   '/trust-center/guides': typeof TrustCenterGuidesRoute
   '/trust-center/safety': typeof TrustCenterSafetyRoute
   '/trust-center/sustainability': typeof TrustCenterSustainabilityRoute
+  '/destinations/': typeof DestinationsIndexRoute
+  '/styles/': typeof StylesIndexRoute
   '/trust-center/': typeof TrustCenterIndexRoute
 }
 export interface FileRouteTypes {
@@ -126,11 +171,16 @@ export interface FileRouteTypes {
     | '/design-your-journey'
     | '/trust-center'
     | '/brochure/$slug'
+    | '/destinations/$slug'
     | '/journeys/$slug'
+    | '/legal/$slug'
+    | '/styles/$slug'
     | '/trust-center/accreditations'
     | '/trust-center/guides'
     | '/trust-center/safety'
     | '/trust-center/sustainability'
+    | '/destinations/'
+    | '/styles/'
     | '/trust-center/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -138,11 +188,16 @@ export interface FileRouteTypes {
     | '/circuits'
     | '/design-your-journey'
     | '/brochure/$slug'
+    | '/destinations/$slug'
     | '/journeys/$slug'
+    | '/legal/$slug'
+    | '/styles/$slug'
     | '/trust-center/accreditations'
     | '/trust-center/guides'
     | '/trust-center/safety'
     | '/trust-center/sustainability'
+    | '/destinations'
+    | '/styles'
     | '/trust-center'
   id:
     | '__root__'
@@ -151,11 +206,16 @@ export interface FileRouteTypes {
     | '/design-your-journey'
     | '/trust-center'
     | '/brochure/$slug'
+    | '/destinations/$slug'
     | '/journeys/$slug'
+    | '/legal/$slug'
+    | '/styles/$slug'
     | '/trust-center/accreditations'
     | '/trust-center/guides'
     | '/trust-center/safety'
     | '/trust-center/sustainability'
+    | '/destinations/'
+    | '/styles/'
     | '/trust-center/'
   fileRoutesById: FileRoutesById
 }
@@ -165,7 +225,12 @@ export interface RootRouteChildren {
   DesignYourJourneyRoute: typeof DesignYourJourneyRoute
   TrustCenterRoute: typeof TrustCenterRouteWithChildren
   BrochureSlugRoute: typeof BrochureSlugRoute
+  DestinationsSlugRoute: typeof DestinationsSlugRoute
   JourneysSlugRoute: typeof JourneysSlugRoute
+  LegalSlugRoute: typeof LegalSlugRoute
+  StylesSlugRoute: typeof StylesSlugRoute
+  DestinationsIndexRoute: typeof DestinationsIndexRoute
+  StylesIndexRoute: typeof StylesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -205,11 +270,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BrochureSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/destinations/': {
+      id: '/destinations/'
+      path: '/destinations'
+      fullPath: '/destinations/'
+      preLoaderRoute: typeof DestinationsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/destinations/$slug': {
+      id: '/destinations/$slug'
+      path: '/destinations/$slug'
+      fullPath: '/destinations/$slug'
+      preLoaderRoute: typeof DestinationsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/journeys/$slug': {
       id: '/journeys/$slug'
       path: '/journeys/$slug'
       fullPath: '/journeys/$slug'
       preLoaderRoute: typeof JourneysSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/legal/$slug': {
+      id: '/legal/$slug'
+      path: '/legal/$slug'
+      fullPath: '/legal/$slug'
+      preLoaderRoute: typeof LegalSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/styles/': {
+      id: '/styles/'
+      path: '/styles'
+      fullPath: '/styles/'
+      preLoaderRoute: typeof StylesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/styles/$slug': {
+      id: '/styles/$slug'
+      path: '/styles/$slug'
+      fullPath: '/styles/$slug'
+      preLoaderRoute: typeof StylesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/trust-center/': {
@@ -276,7 +376,12 @@ const rootRouteChildren: RootRouteChildren = {
   DesignYourJourneyRoute: DesignYourJourneyRoute,
   TrustCenterRoute: TrustCenterRouteWithChildren,
   BrochureSlugRoute: BrochureSlugRoute,
+  DestinationsSlugRoute: DestinationsSlugRoute,
   JourneysSlugRoute: JourneysSlugRoute,
+  LegalSlugRoute: LegalSlugRoute,
+  StylesSlugRoute: StylesSlugRoute,
+  DestinationsIndexRoute: DestinationsIndexRoute,
+  StylesIndexRoute: StylesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
