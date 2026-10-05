@@ -11,8 +11,11 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CircuitsRouteImport } from './routes/circuits'
+import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DesignYourJourneyRouteImport } from './routes/design-your-journey'
+import { Route as FaqRouteImport } from './routes/faq'
 import { Route as TrustCenterRouteImport } from './routes/trust-center'
+import { Route as VideoCallRouteImport } from './routes/video-call'
 import { Route as BrochureSlugRouteImport } from './routes/brochure.$slug'
 import { Route as DestinationsIndexRouteImport } from './routes/destinations.index'
 import { Route as DestinationsSlugRouteImport } from './routes/destinations.$slug'
@@ -36,14 +39,29 @@ const CircuitsRoute = CircuitsRouteImport.update({
   path: '/circuits',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DesignYourJourneyRoute = DesignYourJourneyRouteImport.update({
   id: '/design-your-journey',
   path: '/design-your-journey',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TrustCenterRoute = TrustCenterRouteImport.update({
   id: '/trust-center',
   path: '/trust-center',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VideoCallRoute = VideoCallRouteImport.update({
+  id: '/video-call',
+  path: '/video-call',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BrochureSlugRoute = BrochureSlugRouteImport.update({
@@ -112,8 +130,11 @@ const TrustCenterSustainabilityRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/circuits': typeof CircuitsRoute
+  '/contact': typeof ContactRoute
   '/design-your-journey': typeof DesignYourJourneyRoute
+  '/faq': typeof FaqRoute
   '/trust-center': typeof TrustCenterRouteWithChildren
+  '/video-call': typeof VideoCallRoute
   '/brochure/$slug': typeof BrochureSlugRoute
   '/destinations/$slug': typeof DestinationsSlugRoute
   '/journeys/$slug': typeof JourneysSlugRoute
@@ -130,7 +151,10 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/circuits': typeof CircuitsRoute
+  '/contact': typeof ContactRoute
   '/design-your-journey': typeof DesignYourJourneyRoute
+  '/faq': typeof FaqRoute
+  '/video-call': typeof VideoCallRoute
   '/brochure/$slug': typeof BrochureSlugRoute
   '/destinations/$slug': typeof DestinationsSlugRoute
   '/journeys/$slug': typeof JourneysSlugRoute
@@ -148,8 +172,11 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/circuits': typeof CircuitsRoute
+  '/contact': typeof ContactRoute
   '/design-your-journey': typeof DesignYourJourneyRoute
+  '/faq': typeof FaqRoute
   '/trust-center': typeof TrustCenterRouteWithChildren
+  '/video-call': typeof VideoCallRoute
   '/brochure/$slug': typeof BrochureSlugRoute
   '/destinations/$slug': typeof DestinationsSlugRoute
   '/journeys/$slug': typeof JourneysSlugRoute
@@ -168,8 +195,11 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/circuits'
+    | '/contact'
     | '/design-your-journey'
+    | '/faq'
     | '/trust-center'
+    | '/video-call'
     | '/brochure/$slug'
     | '/destinations/$slug'
     | '/journeys/$slug'
@@ -186,7 +216,10 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/circuits'
+    | '/contact'
     | '/design-your-journey'
+    | '/faq'
+    | '/video-call'
     | '/brochure/$slug'
     | '/destinations/$slug'
     | '/journeys/$slug'
@@ -203,8 +236,11 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/circuits'
+    | '/contact'
     | '/design-your-journey'
+    | '/faq'
     | '/trust-center'
+    | '/video-call'
     | '/brochure/$slug'
     | '/destinations/$slug'
     | '/journeys/$slug'
@@ -222,8 +258,11 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CircuitsRoute: typeof CircuitsRoute
+  ContactRoute: typeof ContactRoute
   DesignYourJourneyRoute: typeof DesignYourJourneyRoute
+  FaqRoute: typeof FaqRoute
   TrustCenterRoute: typeof TrustCenterRouteWithChildren
+  VideoCallRoute: typeof VideoCallRoute
   BrochureSlugRoute: typeof BrochureSlugRoute
   DestinationsSlugRoute: typeof DestinationsSlugRoute
   JourneysSlugRoute: typeof JourneysSlugRoute
@@ -249,6 +288,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CircuitsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/design-your-journey': {
       id: '/design-your-journey'
       path: '/design-your-journey'
@@ -256,11 +302,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DesignYourJourneyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/trust-center': {
       id: '/trust-center'
       path: '/trust-center'
       fullPath: '/trust-center'
       preLoaderRoute: typeof TrustCenterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/video-call': {
+      id: '/video-call'
+      path: '/video-call'
+      fullPath: '/video-call'
+      preLoaderRoute: typeof VideoCallRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/brochure/$slug': {
@@ -373,8 +433,11 @@ const TrustCenterRouteWithChildren = TrustCenterRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CircuitsRoute: CircuitsRoute,
+  ContactRoute: ContactRoute,
   DesignYourJourneyRoute: DesignYourJourneyRoute,
+  FaqRoute: FaqRoute,
   TrustCenterRoute: TrustCenterRouteWithChildren,
+  VideoCallRoute: VideoCallRoute,
   BrochureSlugRoute: BrochureSlugRoute,
   DestinationsSlugRoute: DestinationsSlugRoute,
   JourneysSlugRoute: JourneysSlugRoute,
