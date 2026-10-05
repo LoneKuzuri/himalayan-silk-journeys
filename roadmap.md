@@ -1,7 +1,7 @@
 # Roadmap
 - [x] Homepage, Everest tour, wizard, Trust Center, currency, circuits, brochure, a11y
-- [ ] Destination + Styles landing pages, nav/footer sweep
-- [ ] Stage 3: floating WhatsApp, site config, video-call page (Calendly), Contact page + contact_messages
-- [ ] Stage 4: FAQ page, policy pages (terms, cancellation, weather, privacy), cookie banner, booking-at-a-glance card
-- [ ] Stage 5: Prepare hub — gear checklist, visa guide, altitude guide, VIP arrival
-- [ ] Launch pass: SEO meta/JSON-LD/sitemap/robots, lazy images, favicon, 404, skeletons, GA4 placeholder, link sweep
+- [x] Destination + Styles landing pages, nav/footer sweep
+- [x] Stage 3: floating WhatsApp, site config, video-call page (Calendly), Contact page + contact_messages
+- [x] Stage 4: FAQ page, policy pages (terms, cancellation, weather, privacy), cookie banner, booking-at-a-glance card
+- [ ] Stage 5: Prepare hub — gear checklist, visa guide, altitude guide, VIP arrival (hub page exists; 4 guides still to build)
+- [ ] Launch pass: TouristTrip JSON-LD, sitemap/robots, lazy-image sweep, favicon/apple-touch, branded 404, GA4 check, final link sweep (TravelAgency JSON-LD, GA4 config + consent done)
