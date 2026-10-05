@@ -2,7 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 import { journeys, DETAIL_SLUG, type Journey } from "@/lib/journeys";
 import { SiteNav } from "@/components/SiteNav";
-import { WhatsAppIcon, waLink } from "@/components/WhatsAppIcon";
+import { SiteFooter } from "@/components/SiteFooter";
+import { SITE } from "@/lib/site-config";
 import { useCurrency } from "@/lib/currency";
 import hero from "@/assets/hero.jpg";
 import dining from "@/assets/dining.jpg";
@@ -26,6 +27,13 @@ export const Route = createFileRoute("/")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: `${SITE.url}/` }],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify({
+      "@context": "https://schema.org", "@type": "TravelAgency", name: SITE.name, url: SITE.url,
+      email: SITE.email, telephone: SITE.phone, priceRange: "$$$$",
+      address: { "@type": "PostalAddress", streetAddress: SITE.address[0], addressLocality: "Kathmandu", postalCode: "44600", addressCountry: "NP" },
+      areaServed: "Nepal",
+    }) }],
   }),
   component: Index,
 });
@@ -158,11 +166,11 @@ function Pillars() {
 
 /* ---------------- Styles carousel ---------------- */
 const styleCards = [
-  { tag: "Mountain Lodges", name: "Luxury Trekking", img: everest, cap: "Gentle daily walks between Nepal's finest boutique lodges." },
-  { tag: "Gentle Trails", name: "Foothill Retreats", img: annapurna, cap: "Terraced valleys, spa evenings and low-altitude ridge walks." },
-  { tag: "Aerial Vistas", name: "Heli Expeditions", img: heli, cap: "Private helicopter landings in the Khumbu and Annapurna Sanctuary." },
-  { tag: "Jungle Nature", name: "Wildlife Safari", img: chitwan, cap: "Dawn tracking in Chitwan with expert naturalists." },
-  { tag: "Living Heritage", name: "Culture & Heritage", img: kathmandu, cap: "Private access to Kathmandu's temples, courtyards and artisans." },
+  { slug: "luxury-lodge-treks", tag: "Mountain Lodges", name: "Luxury Trekking", img: everest, cap: "Gentle daily walks between Nepal's finest boutique lodges." },
+  { slug: "wellness-retreats", tag: "Gentle Trails", name: "Foothill Retreats", img: annapurna, cap: "Terraced valleys, spa evenings and low-altitude ridge walks." },
+  { slug: "heli-treks", tag: "Aerial Vistas", name: "Heli Expeditions", img: heli, cap: "Private helicopter landings in the Khumbu and Annapurna Sanctuary." },
+  { slug: "wildlife-safaris", tag: "Jungle Nature", name: "Wildlife Safari", img: chitwan, cap: "Dawn tracking in Chitwan with expert naturalists." },
+  { slug: "cultural-heritage", tag: "Living Heritage", name: "Culture & Heritage", img: kathmandu, cap: "Private access to Kathmandu's temples, courtyards and artisans." },
 ];
 
 function Styles() {
@@ -200,7 +208,7 @@ function Styles() {
       </div>
       <p className="mt-6 text-center text-sm italic text-muted-foreground" aria-live="polite">{styleCards[active]!.cap}</p>
       <div className="mt-5 text-center">
-        <Link to="/circuits" className="inline-flex items-center gap-2 rounded-full bg-charcoal px-6 py-3 text-sm font-bold text-ivory">Explore {styleCards[active]!.name} →</Link>
+        <Link to="/styles/$slug" params={{ slug: styleCards[active]!.slug }} className="inline-flex items-center gap-2 rounded-full bg-charcoal px-6 py-3 text-sm font-bold text-ivory">Explore {styleCards[active]!.name} →</Link>
       </div>
     </section>
   );
@@ -399,43 +407,6 @@ function Founder() {
   );
 }
 
-/* ---------------- Footer ---------------- */
-function Footer() {
-  return (
-    <footer className="bg-charcoal px-6 pb-10 pt-20 text-ivory/75">
-      <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-3">
-        <div>
-          <p className="font-serif text-3xl font-semibold text-ivory">Himavat</p>
-          <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.3em] text-sun">Journeys · Nepal</p>
-          <p className="mt-6 max-w-xs text-sm">Private, comfort-led Himalayan journeys since 2006.</p>
-        </div>
-        <div className="space-y-2 text-sm">
-          <p className="mb-4 text-xs font-bold uppercase tracking-[0.25em] text-sun">Contact</p>
-          <p>Lazimpat, Kathmandu 44600, Nepal</p>
-          <p><a href="mailto:journeys@himavat.com" className="hover:text-ivory">journeys@himavat.com</a></p>
-          <p>+977 1 400 0000</p>
-          <a href={waLink()} className="inline-flex items-center gap-2 hover:text-ivory"><WhatsAppIcon className="h-4 w-4" /> WhatsApp +977 980 000 0000</a>
-        </div>
-        <div className="space-y-2 text-sm">
-          <p className="mb-4 text-xs font-bold uppercase tracking-[0.25em] text-sun">Licenses</p>
-          <p>Nepal Tourism Board Reg. No. NTB-REG-2006-01457</p>
-          <p>Dept. of Tourism Trekking Agency Lic. No. DOT-TA-1874/063</p>
-          <p>TAAN Membership No. TAAN-M-1129</p>
-          <Link to="/trust-center/accreditations" className="inline-block pt-2 font-bold text-ivory hover:text-sun">Verify us ↗</Link>
-        </div>
-      </div>
-      <div className="mx-auto mt-16 flex max-w-6xl flex-col justify-between gap-4 border-t border-ivory/15 pt-8 text-xs md:flex-row">
-        <p>© 2026 Himavat Journeys Pvt. Ltd.</p>
-        <div className="flex gap-6">
-          <a href="#" className="hover:text-ivory">Privacy</a>
-          <a href="#" className="hover:text-ivory">Terms & Conditions</a>
-          <a href="#" className="hover:text-ivory">Booking Policy</a>
-        </div>
-      </div>
-    </footer>
-  );
-}
-
 function Index() {
   useReveal();
   return (
@@ -451,7 +422,7 @@ function Index() {
         <Trust />
         <Founder />
       </main>
-      <Footer />
+      <SiteFooter />
     </div>
   );
 }

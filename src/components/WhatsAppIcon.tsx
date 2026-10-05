@@ -4,7 +4,7 @@ export const WA_NUMBER = SITE.whatsappNumber;
 export const waLink = (text: string = SITE.whatsappMessage) => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
 
 /** Shared green WhatsApp button styling used by the header icon and the floating button. */
-export const waButtonClass = "flex items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-transform hover:scale-105";
+export const waButtonClass = "flex items-center justify-center rounded-full bg-whatsapp text-ivory shadow-lg transition-transform hover:scale-105";
 
 export function WhatsAppIcon({ className = "h-5 w-5" }: { className?: string }) {
   return (
