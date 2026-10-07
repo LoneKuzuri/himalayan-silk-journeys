@@ -10,6 +10,8 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as CircuitsRouteImport } from './routes/circuits'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DesignYourJourneyRouteImport } from './routes/design-your-journey'
@@ -17,6 +19,7 @@ import { Route as FaqRouteImport } from './routes/faq'
 import { Route as PrepareRouteImport } from './routes/prepare'
 import { Route as TrustCenterRouteImport } from './routes/trust-center'
 import { Route as VideoCallRouteImport } from './routes/video-call'
+import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as BrochureSlugRouteImport } from './routes/brochure.$slug'
 import { Route as DestinationsIndexRouteImport } from './routes/destinations.index'
 import { Route as DestinationsSlugRouteImport } from './routes/destinations.$slug'
@@ -33,6 +36,15 @@ import { Route as TrustCenterSustainabilityRouteImport } from './routes/trust-ce
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CircuitsRoute = CircuitsRouteImport.update({
@@ -69,6 +81,11 @@ const VideoCallRoute = VideoCallRouteImport.update({
   id: '/video-call',
   path: '/video-call',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const BrochureSlugRoute = BrochureSlugRouteImport.update({
   id: '/brochure/$slug',
@@ -135,6 +152,7 @@ const TrustCenterSustainabilityRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
   '/circuits': typeof CircuitsRoute
   '/contact': typeof ContactRoute
   '/design-your-journey': typeof DesignYourJourneyRoute
@@ -142,6 +160,7 @@ export interface FileRoutesByFullPath {
   '/prepare': typeof PrepareRoute
   '/trust-center': typeof TrustCenterRouteWithChildren
   '/video-call': typeof VideoCallRoute
+  '/admin': typeof AuthenticatedAdminRoute
   '/brochure/$slug': typeof BrochureSlugRoute
   '/destinations/$slug': typeof DestinationsSlugRoute
   '/journeys/$slug': typeof JourneysSlugRoute
@@ -157,12 +176,14 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
   '/circuits': typeof CircuitsRoute
   '/contact': typeof ContactRoute
   '/design-your-journey': typeof DesignYourJourneyRoute
   '/faq': typeof FaqRoute
   '/prepare': typeof PrepareRoute
   '/video-call': typeof VideoCallRoute
+  '/admin': typeof AuthenticatedAdminRoute
   '/brochure/$slug': typeof BrochureSlugRoute
   '/destinations/$slug': typeof DestinationsSlugRoute
   '/journeys/$slug': typeof JourneysSlugRoute
@@ -179,6 +200,8 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/auth': typeof AuthRoute
   '/circuits': typeof CircuitsRoute
   '/contact': typeof ContactRoute
   '/design-your-journey': typeof DesignYourJourneyRoute
@@ -186,6 +209,7 @@ export interface FileRoutesById {
   '/prepare': typeof PrepareRoute
   '/trust-center': typeof TrustCenterRouteWithChildren
   '/video-call': typeof VideoCallRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/brochure/$slug': typeof BrochureSlugRoute
   '/destinations/$slug': typeof DestinationsSlugRoute
   '/journeys/$slug': typeof JourneysSlugRoute
@@ -203,6 +227,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/auth'
     | '/circuits'
     | '/contact'
     | '/design-your-journey'
@@ -210,6 +235,7 @@ export interface FileRouteTypes {
     | '/prepare'
     | '/trust-center'
     | '/video-call'
+    | '/admin'
     | '/brochure/$slug'
     | '/destinations/$slug'
     | '/journeys/$slug'
@@ -225,12 +251,14 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/auth'
     | '/circuits'
     | '/contact'
     | '/design-your-journey'
     | '/faq'
     | '/prepare'
     | '/video-call'
+    | '/admin'
     | '/brochure/$slug'
     | '/destinations/$slug'
     | '/journeys/$slug'
@@ -246,6 +274,8 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/_authenticated'
+    | '/auth'
     | '/circuits'
     | '/contact'
     | '/design-your-journey'
@@ -253,6 +283,7 @@ export interface FileRouteTypes {
     | '/prepare'
     | '/trust-center'
     | '/video-call'
+    | '/_authenticated/admin'
     | '/brochure/$slug'
     | '/destinations/$slug'
     | '/journeys/$slug'
@@ -269,6 +300,8 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AuthRoute: typeof AuthRoute
   CircuitsRoute: typeof CircuitsRoute
   ContactRoute: typeof ContactRoute
   DesignYourJourneyRoute: typeof DesignYourJourneyRoute
@@ -292,6 +325,20 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/circuits': {
@@ -342,6 +389,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/video-call'
       preLoaderRoute: typeof VideoCallRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/brochure/$slug': {
       id: '/brochure/$slug'
@@ -430,6 +484,17 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminRoute: AuthenticatedAdminRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 interface TrustCenterRouteChildren {
   TrustCenterAccreditationsRoute: typeof TrustCenterAccreditationsRoute
   TrustCenterGuidesRoute: typeof TrustCenterGuidesRoute
@@ -452,6 +517,8 @@ const TrustCenterRouteWithChildren = TrustCenterRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AuthRoute: AuthRoute,
   CircuitsRoute: CircuitsRoute,
   ContactRoute: ContactRoute,
   DesignYourJourneyRoute: DesignYourJourneyRoute,
