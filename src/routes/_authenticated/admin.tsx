@@ -31,9 +31,9 @@ type Lead = Record<string, unknown> & {
 };
 
 const TABS: { key: TableName; label: string; summary: (l: Lead) => string }[] = [
-  { key: "tour_inquiries", label: "Tour Inquiries", summary: (l) => `${l.tour_slug} · ${l.party_size} guests` },
-  { key: "bespoke_trip_requests", label: "Bespoke Requests", summary: (l) => `${(l.travel_styles as string[]).join(", ") || "—"} · ${l.travel_month ?? "any month"}` },
-  { key: "contact_messages", label: "Contact Messages", summary: (l) => (l.subject as string) || String(l.message).slice(0, 60) },
+  { key: "tour_inquiries", label: "Tour Inquiries", summary: (l) => `${l["tour_slug"]} · ${l["party_size"]} guests` },
+  { key: "bespoke_trip_requests", label: "Bespoke Requests", summary: (l) => `${((l["travel_styles"] as string[]) ?? []).join(", ") || "—"} · ${l["travel_month"] ?? "any month"}` },
+  { key: "contact_messages", label: "Contact Messages", summary: (l) => (l["subject"] as string) || String(l["message"]).slice(0, 60) },
 ];
 
 const SKIP = new Set(["id", "status", "internal_notes", "updated_at"]);
