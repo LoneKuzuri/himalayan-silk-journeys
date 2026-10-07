@@ -8,6 +8,13 @@
       "when": 1791180400578,
       "tag": "0000_create_contact_messages",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1791361405192,
+      "tag": "0001_admin_crm",
+      "breakpoints": true
     }
   ]
 }

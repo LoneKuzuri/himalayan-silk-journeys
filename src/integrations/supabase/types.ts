@@ -25,12 +25,15 @@ export type Database = {
           fitness_level: string | null
           heli_upgrade: boolean
           id: string
+          internal_notes: string | null
           name: string
           notes: string | null
           party_size: number
           specialist_guide: boolean
+          status: string
           travel_month: string | null
           travel_styles: string[]
+          updated_at: string
           whatsapp: string | null
         }
         Insert: {
@@ -43,12 +46,15 @@ export type Database = {
           fitness_level?: string | null
           heli_upgrade?: boolean
           id?: string
+          internal_notes?: string | null
           name: string
           notes?: string | null
           party_size?: number
           specialist_guide?: boolean
+          status?: string
           travel_month?: string | null
           travel_styles?: string[]
+          updated_at?: string
           whatsapp?: string | null
         }
         Update: {
@@ -61,12 +67,15 @@ export type Database = {
           fitness_level?: string | null
           heli_upgrade?: boolean
           id?: string
+          internal_notes?: string | null
           name?: string
           notes?: string | null
           party_size?: number
           specialist_guide?: boolean
+          status?: string
           travel_month?: string | null
           travel_styles?: string[]
+          updated_at?: string
           whatsapp?: string | null
         }
         Relationships: []
@@ -76,27 +85,36 @@ export type Database = {
           created_at: string
           email: string
           id: string
+          internal_notes: string | null
           message: string
           name: string
+          status: string
           subject: string | null
+          updated_at: string
           whatsapp: string | null
         }
         Insert: {
           created_at?: string
           email: string
           id?: string
+          internal_notes?: string | null
           message: string
           name: string
+          status?: string
           subject?: string | null
+          updated_at?: string
           whatsapp?: string | null
         }
         Update: {
           created_at?: string
           email?: string
           id?: string
+          internal_notes?: string | null
           message?: string
           name?: string
+          status?: string
           subject?: string | null
+          updated_at?: string
           whatsapp?: string | null
         }
         Relationships: []
@@ -108,11 +126,14 @@ export type Database = {
           dietary_needs: string | null
           email: string
           id: string
+          internal_notes: string | null
           name: string
           party_size: number
           preferred_dates: string | null
           special_requests: string | null
+          status: string
           tour_slug: string
+          updated_at: string
           whatsapp: string | null
         }
         Insert: {
@@ -121,11 +142,14 @@ export type Database = {
           dietary_needs?: string | null
           email: string
           id?: string
+          internal_notes?: string | null
           name: string
           party_size?: number
           preferred_dates?: string | null
           special_requests?: string | null
+          status?: string
           tour_slug: string
+          updated_at?: string
           whatsapp?: string | null
         }
         Update: {
@@ -134,12 +158,33 @@ export type Database = {
           dietary_needs?: string | null
           email?: string
           id?: string
+          internal_notes?: string | null
           name?: string
           party_size?: number
           preferred_dates?: string | null
           special_requests?: string | null
+          status?: string
           tour_slug?: string
+          updated_at?: string
           whatsapp?: string | null
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
         }
         Relationships: []
       }
@@ -148,10 +193,16 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -278,6 +329,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin"],
+    },
   },
 } as const
