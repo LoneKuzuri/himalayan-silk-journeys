@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
-import { DETAIL_SLUG, type Journey } from "@/lib/journeys";
+import { type Journey } from "@/lib/journeys";
 import { useCurrency } from "@/lib/currency";
 
 export function LandingHero({ eyebrow, title, tagline, image, children }: { eyebrow: string; title: string; tagline: string; image: string; children?: ReactNode }) {
@@ -30,7 +30,7 @@ export function SectionHead({ eyebrow, title }: { eyebrow: string; title: string
 export function JourneyCard({ j }: { j: Journey }) {
   const { format } = useCurrency();
   return (
-    <Link to="/journeys/$slug" params={{ slug: DETAIL_SLUG }} className="group block overflow-hidden rounded-[2rem] bg-card shadow-sm">
+    <Link to="/journeys/$slug" params={{ slug: j.slug }} className="group block overflow-hidden rounded-[2rem] bg-card shadow-sm">
       <div className="relative aspect-[4/3] overflow-hidden">
         <img src={j.image} alt={j.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-[1500ms] group-hover:scale-105" />
         <div className="absolute left-4 top-4 flex flex-wrap gap-2">

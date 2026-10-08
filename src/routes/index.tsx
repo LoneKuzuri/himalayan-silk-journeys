@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
-import { journeys, DETAIL_SLUG, type Journey } from "@/lib/journeys";
+import { journeys, type Journey } from "@/lib/journeys";
 import { SiteNav } from "@/components/SiteNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SITE } from "@/lib/site-config";
@@ -263,7 +263,7 @@ function PlanWithUs() {
 function PackageCard({ j, big }: { j: Journey; big?: boolean }) {
   const { format } = useCurrency();
   return (
-    <Link to="/journeys/$slug" params={{ slug: DETAIL_SLUG }} className={`group relative block overflow-hidden rounded-[2rem] text-ivory ${big ? "min-h-[560px] lg:row-span-2" : "min-h-[270px]"}`}>
+    <Link to="/journeys/$slug" params={{ slug: j.slug }} className={`group relative block overflow-hidden rounded-[2rem] text-ivory ${big ? "min-h-[560px] lg:row-span-2" : "min-h-[270px]"}`}>
       <img src={j.image} alt={j.title} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1500ms] group-hover:scale-105" />
       <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/40 to-transparent" />
       <div className="absolute left-5 top-5 flex flex-wrap gap-2">

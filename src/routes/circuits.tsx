@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { SiteNav } from "@/components/SiteNav";
-import { journeys, STYLES, MONTHS, DETAIL_SLUG } from "@/lib/journeys";
+import { journeys, STYLES, MONTHS } from "@/lib/journeys";
 import { useCurrency } from "@/lib/currency";
 
 export const Route = createFileRoute("/circuits")({
@@ -77,7 +77,7 @@ function Circuits() {
         ) : (
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             {list.map((j) => (
-              <Link key={j.slug} to="/journeys/$slug" params={{ slug: DETAIL_SLUG }} className="group block">
+              <Link key={j.slug} to="/journeys/$slug" params={{ slug: j.slug }} className="group block">
                 <div className="relative aspect-[4/5] overflow-hidden">
                   <img src={j.image} alt={j.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-[1500ms] group-hover:scale-105" />
                   <div className="absolute left-4 top-4 flex gap-2">
