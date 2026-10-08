@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { z } from "zod";
 import { Area, AreaChart, CartesianGrid, ReferenceDot, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
@@ -6,32 +6,44 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import { supabase } from "@/integrations/supabase/client";
 import { journeys } from "@/lib/journeys";
-import { everestDays, included, excluded } from "@/lib/tour-everest";
+import { getTour } from "@/lib/tours";
+import { SITE } from "@/lib/site-config";
 import { WhatsAppIcon, waLink } from "@/components/WhatsAppIcon";
 import { useCurrency } from "@/lib/currency";
 import { CurrencySelect } from "@/components/SiteNav";
-import heroImg from "@/assets/everest-hero.jpg";
-
-const EVEREST = journeys[0]!;
 
 export const Route = createFileRoute("/journeys/$slug")({
-  head: () => {
-    const t = `${EVEREST.title} — Himavat Journeys`;
-    const d = "A private 10-day Everest journey with boutique lodges, helicopter transfers and WFR-certified senior guides.";
-    return { meta: [{ title: t }, { name: "description", content: d }, { property: "og:title", content: t }, { property: "og:description", content: d }, { property: "og:type", content: "article" }, { name: "twitter:card", content: "summary_large_image" }] };
+  loader: ({ params }) => {
+    const journey = journeys.find((j) => j.slug === params.slug);
+    const tour = getTour(params.slug);
+    if (!journey || !tour) throw notFound();
+    return { journey, tour };
   },
+  head: ({ loaderData }) => {
+    if (!loaderData) return { meta: [{ title: "Journey not found — Himavat Journeys" }, { name: "robots", content: "noindex" }] };
+    const { journey: j, tour } = loaderData;
+    const t = `${j.title} — Private Nepal Journey | Himavat Journeys`;
+    const ld = { "@context": "https://schema.org", "@type": "TouristTrip", name: j.title, description: tour.summary, touristType: "Luxury travelers", itinerary: { "@type": "ItemList", itemListElement: tour.days.map((d, i) => ({ "@type": "ListItem", position: i + 1, name: `Day ${d.day}: ${d.title}` })) }, offers: { "@type": "Offer", price: j.fromUsd, priceCurrency: "USD", url: `${SITE.url}/journeys/${j.slug}` }, provider: { "@type": "TravelAgency", name: SITE.name, url: SITE.url } };
+    return {
+      meta: [{ title: t }, { name: "description", content: tour.summary }, { property: "og:title", content: t }, { property: "og:description", content: tour.summary }, { property: "og:type", content: "article" }, { name: "twitter:card", content: "summary_large_image" }],
+      links: [{ rel: "canonical", href: `${SITE.url}/journeys/${j.slug}` }],
+      scripts: [{ type: "application/ld+json", children: JSON.stringify(ld) }],
+    };
+  },
+  notFoundComponent: () => (
+    <main className="flex min-h-[60vh] flex-col items-center justify-center gap-4 bg-ivory px-6 text-center">
+      <h1 className="text-4xl">Journey not found</h1>
+      <Link to="/circuits" className="font-bold underline">See all circuits</Link>
+    </main>
+  ),
   component: TourPage,
 });
 
-const facts = [
-  ["Duration", "10 days"],
-  ["Max altitude", "5,545 m"],
-  ["Group size", "Private"],
-  ["Comfort grade", "5-star lodges"],
-];
+const useTour = () => Route.useLoaderData();
 
 function SummaryBar({ show }: { show: boolean }) {
   const { format } = useCurrency();
+  const { journey: EVEREST, tour } = useTour();
   return (
     <div className={`fixed inset-x-0 top-0 z-50 bg-charcoal/95 text-ivory backdrop-blur transition-transform duration-500 ${show ? "translate-y-0" : "-translate-y-full"}`}>
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-6">
@@ -39,7 +51,7 @@ function SummaryBar({ show }: { show: boolean }) {
           <Link to="/" className="hidden font-serif text-lg tracking-[0.18em] md:block">HIMAVAT</Link>
           <p className="truncate font-serif text-lg">{EVEREST.title}</p>
           <div className="hidden gap-5 text-[11px] uppercase tracking-[0.2em] text-ivory/60 lg:flex">
-            <span>10 days</span><span>Moderate</span><span>Max 5,545 m</span>
+            <span>{tour.duration}</span><span>{tour.difficulty}</span><span>Max {tour.maxAltitude}</span>
           </div>
         </div>
         <div className="flex shrink-0 items-center gap-5">
@@ -53,7 +65,9 @@ function SummaryBar({ show }: { show: boolean }) {
 }
 
 function ElevationChart() {
-  const data = everestDays.map((d) => ({ day: `D${d.day}`, elevation: d.elevation, accl: d.acclimatization }));
+  const { tour } = useTour();
+  const max = Math.max(...tour.days.map((d) => d.elevation));
+  const data = tour.days.map((d) => ({ day: `D${d.day}`, elevation: d.elevation, accl: d.acclimatization }));
   return (
     <div className="h-72 w-full">
       <ResponsiveContainer width="100%" height="100%">
@@ -66,7 +80,7 @@ function ElevationChart() {
           </defs>
           <CartesianGrid stroke="var(--border)" vertical={false} />
           <XAxis dataKey="day" tick={{ fill: "var(--muted-foreground)", fontSize: 12 }} axisLine={false} tickLine={false} />
-          <YAxis tick={{ fill: "var(--muted-foreground)", fontSize: 12 }} axisLine={false} tickLine={false} unit=" m" width={70} domain={[0, 6000]} />
+          <YAxis tick={{ fill: "var(--muted-foreground)", fontSize: 12 }} axisLine={false} tickLine={false} unit=" m" width={70} domain={[0, Math.ceil((max + 500) / 1000) * 1000]} />
           <Tooltip contentStyle={{ background: "var(--charcoal)", border: "none", color: "var(--ivory)", fontSize: 12 }} formatter={(v) => [`${v} m`, "Elevation"]} />
           <Area type="monotone" dataKey="elevation" stroke="var(--brass)" strokeWidth={2} fill="url(#elev)" dot={{ r: 3, fill: "var(--brass)" }} />
           {data.filter((d) => d.accl).map((d) => (
@@ -94,6 +108,7 @@ const label = "block text-[10px] uppercase tracking-[0.25em] text-brass";
 
 function BookingPanel() {
   const { format } = useCurrency();
+  const { journey: EVEREST } = useTour();
   const [guests, setGuests] = useState(2);
   const [date, setDate] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "done">("idle");
@@ -174,6 +189,8 @@ function BookingPanel() {
 
 function TourPage() {
   const { format } = useCurrency();
+  const { journey: EVEREST, tour } = useTour();
+  const facts = [["Duration", tour.duration], ["Max altitude", tour.maxAltitude], ["Group size", "Private"], ["Comfort grade", tour.comfort]];
   const [scrolled, setScrolled] = useState(false);
   const [sheet, setSheet] = useState(false);
   useEffect(() => {
@@ -194,13 +211,13 @@ function TourPage() {
       <SummaryBar show={scrolled} />
 
       <section className="relative h-[85svh] min-h-[520px] overflow-hidden">
-        <img src={heroImg} alt="Everest, Lhotse and Nuptse at golden hour" width={1920} height={1088} className="absolute inset-0 h-full w-full object-cover" />
+        <img src={tour.hero} alt={tour.heroAlt} width={1920} height={1088} className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-b from-charcoal/50 via-transparent to-charcoal/80" />
         <Link to="/" className="absolute left-6 top-6 z-10 text-ivory md:left-10">
           <span className="font-serif text-2xl tracking-[0.18em]">HIMAVAT</span>
         </Link>
         <div className="absolute inset-x-0 bottom-0 mx-auto max-w-7xl px-6 pb-14 text-ivory">
-          <p className="text-[11px] uppercase tracking-[0.35em] text-brass">Khumbu · Signature Journey</p>
+          <p className="text-[11px] uppercase tracking-[0.35em] text-brass">{tour.eyebrow}</p>
           <h1 className="mt-4 max-w-4xl text-5xl leading-[1.05] md:text-7xl">{EVEREST.title}</h1>
         </div>
       </section>
@@ -222,7 +239,7 @@ function TourPage() {
             <p className="text-[11px] uppercase tracking-[0.35em] text-brass">Day by day</p>
             <h2 className="mt-4 text-4xl md:text-5xl">The Itinerary</h2>
             <Accordion type="single" collapsible defaultValue="d1" className="mt-10 border-t border-border">
-              {everestDays.map((d) => (
+              {tour.days.map((d) => (
                 <AccordionItem key={d.day} value={`d${d.day}`} className="border-border">
                   <AccordionTrigger className="py-6 hover:no-underline">
                     <div className="flex flex-1 flex-wrap items-baseline gap-x-5 gap-y-1 text-left">
@@ -261,23 +278,23 @@ function TourPage() {
             </Accordion>
           </section>
 
-          <section>
+          {tour.showChart && <section>
             <p className="text-[11px] uppercase tracking-[0.35em] text-brass">Altitude</p>
             <h2 className="mt-4 text-4xl md:text-5xl">Elevation Profile</h2>
-            <p className="mt-4 max-w-xl text-sm text-muted-foreground">A gradual ascent with two dedicated acclimatization days (ringed markers) before the high point, reached by helicopter.</p>
+            <p className="mt-4 max-w-xl text-sm text-muted-foreground">{tour.chartNote}</p>
             <div className="mt-10"><ElevationChart /></div>
-          </section>
+          </section>}
 
           <section>
             <h2 className="text-4xl md:text-5xl">What's Included</h2>
             <div className="mt-10 grid gap-12 md:grid-cols-2">
               <div>
                 <p className="border-b border-brass pb-3 text-[11px] uppercase tracking-[0.3em] text-brass">Included</p>
-                <ul className="mt-4 space-y-3 text-sm">{included.map((i) => <li key={i} className="flex gap-3"><span className="text-brass">✓</span>{i}</li>)}</ul>
+                <ul className="mt-4 space-y-3 text-sm">{tour.included.map((i) => <li key={i} className="flex gap-3"><span className="text-brass">✓</span>{i}</li>)}</ul>
               </div>
               <div>
                 <p className="border-b border-border pb-3 text-[11px] uppercase tracking-[0.3em] text-muted-foreground">Not included</p>
-                <ul className="mt-4 space-y-3 text-sm text-muted-foreground">{excluded.map((i) => <li key={i} className="flex gap-3"><span>—</span>{i}</li>)}</ul>
+                <ul className="mt-4 space-y-3 text-sm text-muted-foreground">{tour.excluded.map((i) => <li key={i} className="flex gap-3"><span>—</span>{i}</li>)}</ul>
               </div>
             </div>
           </section>
@@ -286,13 +303,7 @@ function TourPage() {
             <p className="text-[11px] uppercase tracking-[0.35em] text-brass">Safety & Altitude</p>
             <h2 className="mt-4 text-4xl">Considered at every metre</h2>
             <ul className="mt-10 grid gap-8 md:grid-cols-2">
-              {[
-                ["Twice-daily pulse oximetry", "Oxygen saturation and heart rate logged each morning and evening by your lead guide."],
-                ["Supplemental medical oxygen", "Carried on every departure above 3,000 m, alongside a comprehensive medical kit."],
-                ["Satellite dispatch", "Constant contact with our Kathmandu operations team, with priority helicopter evacuation at the earliest flyable window."],
-                ["WFR-certified lead guides", "Government-licensed senior guides holding Wilderness First Responder certification."],
-                ["Kathmandu buffer days", "Built into the itinerary so mountain weather never compresses your journey home."],
-              ].map(([t, d]) => (
+              {tour.safety.map(([t, d]) => (
                 <li key={t} className="border-t border-brass/40 pt-5">
                   <p className="font-serif text-xl">{t}</p>
                   <p className="mt-2 text-sm text-ivory/65">{d}</p>

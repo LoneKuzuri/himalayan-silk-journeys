@@ -1,8 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
-import { journeys, DETAIL_SLUG, type Journey } from "@/lib/journeys";
+import { journeys, type Journey } from "@/lib/journeys";
 import { SiteNav } from "@/components/SiteNav";
 import { SiteFooter } from "@/components/SiteFooter";
+import { TestimonialRibbon } from "@/components/TestimonialRibbon";
 import { SITE } from "@/lib/site-config";
 import { useCurrency } from "@/lib/currency";
 import hero from "@/assets/hero.jpg";
@@ -263,7 +264,7 @@ function PlanWithUs() {
 function PackageCard({ j, big }: { j: Journey; big?: boolean }) {
   const { format } = useCurrency();
   return (
-    <Link to="/journeys/$slug" params={{ slug: DETAIL_SLUG }} className={`group relative block overflow-hidden rounded-[2rem] text-ivory ${big ? "min-h-[560px] lg:row-span-2" : "min-h-[270px]"}`}>
+    <Link to="/journeys/$slug" params={{ slug: j.slug }} className={`group relative block overflow-hidden rounded-[2rem] text-ivory ${big ? "min-h-[560px] lg:row-span-2" : "min-h-[270px]"}`}>
       <img src={j.image} alt={j.title} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1500ms] group-hover:scale-105" />
       <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/40 to-transparent" />
       <div className="absolute left-5 top-5 flex flex-wrap gap-2">
@@ -347,10 +348,6 @@ function Experience() {
 /* ---------------- Trust ---------------- */
 function Trust() {
   const badges = [["TripAdvisor", "Travelers' Choice 2026"], ["Nepal Tourism Board", "Reg. No. NTB-REG-2006-01457"], ["TAAN", "Member No. TAAN-M-1129"]];
-  const quotes = [
-    ["The helicopter connections were seamless, and when weather closed in at Lukla our guide had a plan before we'd even asked.", "Eleanor W.", "United Kingdom"],
-    ["Our lodge at Kongde was the most extraordinary room I have slept in. Discreet, professional, deeply knowledgeable people.", "Marcus & Ingrid H.", "Switzerland"],
-  ];
   return (
     <section id="trust" className="bg-sand px-6 py-24">
       <div className="mx-auto max-w-6xl">
@@ -367,15 +364,9 @@ function Trust() {
             </li>
           ))}
         </ul>
-        <div className="mt-14 grid gap-5 md:grid-cols-2">
-          {quotes.map(([q, n, c]) => (
-            <blockquote key={n} className="reveal rounded-[2rem] bg-ivory p-8 shadow-sm">
-              <p aria-hidden className="text-sun">★★★★★</p>
-              <p className="mt-4 font-serif text-2xl leading-snug">“{q}”</p>
-              <footer className="mt-6 text-sm font-bold">{n} <span className="font-normal text-muted-foreground">· {c}</span></footer>
-            </blockquote>
-          ))}
-        </div>
+      </div>
+      <div className="mt-14"><TestimonialRibbon /></div>
+      <div className="mx-auto max-w-6xl">
         <div className="mt-10 text-center">
           <Link to="/trust-center/safety" className="border-b-2 border-charcoal pb-1 text-sm font-bold">Visit the Trust Center ↗</Link>
         </div>
