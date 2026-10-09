@@ -1,0 +1,83 @@
+import everest from "@/assets/everest.jpg";
+import heli from "@/assets/heli.jpg";
+import mustang from "@/assets/mustang.jpg";
+import chitwan from "@/assets/chitwan.jpg";
+import suite from "@/assets/suite.jpg";
+
+export type Blog = {
+  slug: string;
+  title: string;
+  category: string;
+  date: string;
+  readMins: number;
+  author: string;
+  image: string;
+  excerpt: string;
+  sections: { heading: string; body: string[] }[];
+  related: string[];
+};
+
+export const BLOG_CATEGORIES = ["Trekking Guides", "Altitude & Health", "Luxury Wildlife", "Himalayan Culture", "Route Preparation"];
+
+export const blogs: Blog[] = [
+  {
+    slug: "everest-vs-annapurna",
+    title: "Everest vs. Annapurna: Choosing Your First Himalayan Journey",
+    category: "Trekking Guides", date: "2026-03-12", readMins: 7, author: "Pemba Dorje", image: everest,
+    excerpt: "Two great regions, two very different experiences. How to choose between the drama of the Khumbu and the gentle grace of the Annapurna foothills.",
+    sections: [
+      { heading: "Two regions, two temperaments", body: ["The Everest region is high, austere and spectacular — a journey defined by Sherpa culture, monasteries and the world's highest peaks filling every horizon.", "The Annapurna foothills are greener and gentler: terraced Gurung villages, rhododendron forest and close views of Machhapuchhre and Annapurna South from lodges below 2,200 metres."] },
+      { heading: "Altitude and fitness", body: ["Our Everest journey sleeps as high as 3,880 m, with built-in acclimatization days and a helicopter to the high point. You should be comfortable walking five to six hours on some days.", "Annapurna stays low, so altitude is rarely a concern. It suits families, first-time trekkers and anyone who prefers three- to five-hour walking days."] },
+      { heading: "Which to choose", body: ["Choose Everest if seeing the world's highest mountain is the dream and you are reasonably fit. Choose Annapurna for comfort, culture and shorter days. Many guests do Annapurna first, and return for Everest."] },
+    ],
+    related: ["everest-luxury-lodge-heli-trek", "annapurna-foothills-luxury-circuit"],
+  },
+  {
+    slug: "art-of-acclimatization",
+    title: "The Art of High-Altitude Acclimatization: Luxury Trekking at 3,800 m+",
+    category: "Altitude & Health", date: "2026-02-20", readMins: 6, author: "Dr. Anjali Rai", image: heli,
+    excerpt: "Why we build rest days into every high itinerary, what twice-daily oximetry tells your guide, and how to feel your best above 3,000 metres.",
+    sections: [
+      { heading: "What happens to your body", body: ["Above about 2,500 m the air holds less oxygen with every breath. Your body adapts — but it needs time. Acute Mountain Sickness (AMS) usually begins with a headache, poor sleep or loss of appetite."] },
+      { heading: "Climb high, sleep low", body: ["On acclimatization days you walk a few hundred metres higher than you sleep, then return. This gentle stress helps your body adapt faster without overnight risk.", "Our guides measure oxygen saturation and heart rate each morning and evening, so changes are noticed early."] },
+      { heading: "Your part", body: ["Drink three to four litres a day, eat well even when appetite dips, walk slowly, and always tell your guide how you feel. If symptoms worsen, the answer is descent — and your guide will make that call with you."] },
+    ],
+    related: ["everest-luxury-lodge-heli-trek", "upper-mustang-heli-4wd-expedition"],
+  },
+  {
+    slug: "mustang-forbidden-kingdom",
+    title: "Mustang: Journey into the Forbidden Kingdom",
+    category: "Himalayan Culture", date: "2026-01-28", readMins: 8, author: "Pemba Dorje", image: mustang,
+    excerpt: "Closed to outsiders until 1992, the former Kingdom of Lo still guards its walled city, cave monasteries and Tibetan way of life.",
+    sections: [
+      { heading: "A kingdom apart", body: ["Upper Mustang lies in the rain shadow north of the Annapurna range: ochre cliffs, wind-carved canyons and villages of whitewashed mud brick. Its culture is closer to Tibet than to Kathmandu."] },
+      { heading: "Lo Manthang", body: ["The walled capital has a single gate. Inside, the Thubchen and Jampa monasteries hold 15th-century murals of extraordinary detail, restored over recent decades by local artisans."] },
+      { heading: "The sky caves", body: ["Thousands of caves are cut into the cliffs of Chhoser and Garphu — some dwellings, some tombs, some monasteries. With a historian beside you, they become a story you can read."] },
+    ],
+    related: ["upper-mustang-heli-4wd-expedition"],
+  },
+  {
+    slug: "chitwan-wildlife-guide",
+    title: "Chitwan Wildlife Guide: Tracking Tigers & Rhinos in the Terai",
+    category: "Luxury Wildlife", date: "2025-12-15", readMins: 6, author: "Ramesh Chaudhary", image: chitwan,
+    excerpt: "When to go, what you might see, and how an ethical safari in Chitwan National Park actually works.",
+    sections: [
+      { heading: "When to go", body: ["October to April brings cooler days and good sightings. February to April, after the tall grass is cut, is the best time for tigers and rhinos."] },
+      { heading: "What you might see", body: ["Greater one-horned rhinoceros are seen on most safaris. Bengal tigers are elusive — fresh tracks are common, sightings a privilege. Gharial crocodiles, sloth bears and over 500 bird species share the park."] },
+      { heading: "Safari, ethically", body: ["We use private jeeps, canoes and guided walks with senior naturalists. We do not offer elephant riding, and we keep respectful distances from all wildlife."] },
+    ],
+    related: ["royal-chitwan-wildlife-safari"],
+  },
+  {
+    slug: "packing-and-layering",
+    title: "Bespoke Packing & Layering: What to Bring and What We Provide",
+    category: "Route Preparation", date: "2025-11-30", readMins: 5, author: "Himavat Journeys", image: suite,
+    excerpt: "A calm, complete guide to packing for the Himalaya — and the expedition gear already waiting for you in Kathmandu.",
+    sections: [
+      { heading: "What we provide", body: ["A four-season down jacket, a down sleeping bag rated to −20°C, an expedition duffel, trekking poles and a full medical kit. Your guide also carries pulse oximeters and supplemental oxygen on high routes."] },
+      { heading: "The layering system", body: ["A wicking base layer, a warm fleece mid-layer and a waterproof shell let you adjust through the day — cool at dawn, warm by noon, cold again at sunset."] },
+      { heading: "What to bring", body: ["Broken-in hiking boots, sun hat and glacier-grade sunglasses, personal medication, a power bank, and a small daypack. Leave room in your duffel — porters carry up to 15 kg for you."] },
+    ],
+    related: ["everest-luxury-lodge-heli-trek", "annapurna-foothills-luxury-circuit"],
+  },
+];
