@@ -20,6 +20,8 @@ import { Route as PrepareRouteImport } from './routes/prepare'
 import { Route as TrustCenterRouteImport } from './routes/trust-center'
 import { Route as VideoCallRouteImport } from './routes/video-call'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as BlogsIndexRouteImport } from './routes/blogs.index'
+import { Route as BlogsSlugRouteImport } from './routes/blogs.$slug'
 import { Route as BrochureSlugRouteImport } from './routes/brochure.$slug'
 import { Route as DestinationsIndexRouteImport } from './routes/destinations.index'
 import { Route as DestinationsSlugRouteImport } from './routes/destinations.$slug'
@@ -86,6 +88,16 @@ const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   id: '/admin',
   path: '/admin',
   getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const BlogsIndexRoute = BlogsIndexRouteImport.update({
+  id: '/blogs/',
+  path: '/blogs/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogsSlugRoute = BlogsSlugRouteImport.update({
+  id: '/blogs/$slug',
+  path: '/blogs/$slug',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const BrochureSlugRoute = BrochureSlugRouteImport.update({
   id: '/brochure/$slug',
@@ -161,6 +173,7 @@ export interface FileRoutesByFullPath {
   '/trust-center': typeof TrustCenterRouteWithChildren
   '/video-call': typeof VideoCallRoute
   '/admin': typeof AuthenticatedAdminRoute
+  '/blogs/$slug': typeof BlogsSlugRoute
   '/brochure/$slug': typeof BrochureSlugRoute
   '/destinations/$slug': typeof DestinationsSlugRoute
   '/journeys/$slug': typeof JourneysSlugRoute
@@ -170,6 +183,7 @@ export interface FileRoutesByFullPath {
   '/trust-center/guides': typeof TrustCenterGuidesRoute
   '/trust-center/safety': typeof TrustCenterSafetyRoute
   '/trust-center/sustainability': typeof TrustCenterSustainabilityRoute
+  '/blogs/': typeof BlogsIndexRoute
   '/destinations/': typeof DestinationsIndexRoute
   '/styles/': typeof StylesIndexRoute
   '/trust-center/': typeof TrustCenterIndexRoute
@@ -184,6 +198,7 @@ export interface FileRoutesByTo {
   '/prepare': typeof PrepareRoute
   '/video-call': typeof VideoCallRoute
   '/admin': typeof AuthenticatedAdminRoute
+  '/blogs/$slug': typeof BlogsSlugRoute
   '/brochure/$slug': typeof BrochureSlugRoute
   '/destinations/$slug': typeof DestinationsSlugRoute
   '/journeys/$slug': typeof JourneysSlugRoute
@@ -193,6 +208,7 @@ export interface FileRoutesByTo {
   '/trust-center/guides': typeof TrustCenterGuidesRoute
   '/trust-center/safety': typeof TrustCenterSafetyRoute
   '/trust-center/sustainability': typeof TrustCenterSustainabilityRoute
+  '/blogs': typeof BlogsIndexRoute
   '/destinations': typeof DestinationsIndexRoute
   '/styles': typeof StylesIndexRoute
   '/trust-center': typeof TrustCenterIndexRoute
@@ -210,6 +226,7 @@ export interface FileRoutesById {
   '/trust-center': typeof TrustCenterRouteWithChildren
   '/video-call': typeof VideoCallRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
+  '/blogs/$slug': typeof BlogsSlugRoute
   '/brochure/$slug': typeof BrochureSlugRoute
   '/destinations/$slug': typeof DestinationsSlugRoute
   '/journeys/$slug': typeof JourneysSlugRoute
@@ -219,6 +236,7 @@ export interface FileRoutesById {
   '/trust-center/guides': typeof TrustCenterGuidesRoute
   '/trust-center/safety': typeof TrustCenterSafetyRoute
   '/trust-center/sustainability': typeof TrustCenterSustainabilityRoute
+  '/blogs/': typeof BlogsIndexRoute
   '/destinations/': typeof DestinationsIndexRoute
   '/styles/': typeof StylesIndexRoute
   '/trust-center/': typeof TrustCenterIndexRoute
@@ -236,6 +254,7 @@ export interface FileRouteTypes {
     | '/trust-center'
     | '/video-call'
     | '/admin'
+    | '/blogs/$slug'
     | '/brochure/$slug'
     | '/destinations/$slug'
     | '/journeys/$slug'
@@ -245,6 +264,7 @@ export interface FileRouteTypes {
     | '/trust-center/guides'
     | '/trust-center/safety'
     | '/trust-center/sustainability'
+    | '/blogs/'
     | '/destinations/'
     | '/styles/'
     | '/trust-center/'
@@ -259,6 +279,7 @@ export interface FileRouteTypes {
     | '/prepare'
     | '/video-call'
     | '/admin'
+    | '/blogs/$slug'
     | '/brochure/$slug'
     | '/destinations/$slug'
     | '/journeys/$slug'
@@ -268,6 +289,7 @@ export interface FileRouteTypes {
     | '/trust-center/guides'
     | '/trust-center/safety'
     | '/trust-center/sustainability'
+    | '/blogs'
     | '/destinations'
     | '/styles'
     | '/trust-center'
@@ -284,6 +306,7 @@ export interface FileRouteTypes {
     | '/trust-center'
     | '/video-call'
     | '/_authenticated/admin'
+    | '/blogs/$slug'
     | '/brochure/$slug'
     | '/destinations/$slug'
     | '/journeys/$slug'
@@ -293,6 +316,7 @@ export interface FileRouteTypes {
     | '/trust-center/guides'
     | '/trust-center/safety'
     | '/trust-center/sustainability'
+    | '/blogs/'
     | '/destinations/'
     | '/styles/'
     | '/trust-center/'
@@ -309,11 +333,13 @@ export interface RootRouteChildren {
   PrepareRoute: typeof PrepareRoute
   TrustCenterRoute: typeof TrustCenterRouteWithChildren
   VideoCallRoute: typeof VideoCallRoute
+  BlogsSlugRoute: typeof BlogsSlugRoute
   BrochureSlugRoute: typeof BrochureSlugRoute
   DestinationsSlugRoute: typeof DestinationsSlugRoute
   JourneysSlugRoute: typeof JourneysSlugRoute
   LegalSlugRoute: typeof LegalSlugRoute
   StylesSlugRoute: typeof StylesSlugRoute
+  BlogsIndexRoute: typeof BlogsIndexRoute
   DestinationsIndexRoute: typeof DestinationsIndexRoute
   StylesIndexRoute: typeof StylesIndexRoute
 }
@@ -396,6 +422,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/admin'
       preLoaderRoute: typeof AuthenticatedAdminRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/blogs/': {
+      id: '/blogs/'
+      path: '/blogs'
+      fullPath: '/blogs/'
+      preLoaderRoute: typeof BlogsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blogs/$slug': {
+      id: '/blogs/$slug'
+      path: '/blogs/$slug'
+      fullPath: '/blogs/$slug'
+      preLoaderRoute: typeof BlogsSlugRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/brochure/$slug': {
       id: '/brochure/$slug'
@@ -526,11 +566,13 @@ const rootRouteChildren: RootRouteChildren = {
   PrepareRoute: PrepareRoute,
   TrustCenterRoute: TrustCenterRouteWithChildren,
   VideoCallRoute: VideoCallRoute,
+  BlogsSlugRoute: BlogsSlugRoute,
   BrochureSlugRoute: BrochureSlugRoute,
   DestinationsSlugRoute: DestinationsSlugRoute,
   JourneysSlugRoute: JourneysSlugRoute,
   LegalSlugRoute: LegalSlugRoute,
   StylesSlugRoute: StylesSlugRoute,
+  BlogsIndexRoute: BlogsIndexRoute,
   DestinationsIndexRoute: DestinationsIndexRoute,
   StylesIndexRoute: StylesIndexRoute,
 }
