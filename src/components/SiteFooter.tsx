@@ -40,6 +40,7 @@ export function SiteFooter() {
           <Link to="/trust-center/accreditations" className="inline-block pt-2 font-bold text-ivory hover:text-sun">Verify us ↗</Link>
           <Link to="/trust-center/safety" className="block hover:text-ivory">Trust Center</Link>
           <Link to="/faq" className="block hover:text-ivory">FAQ</Link>
+          <Link to="/blogs" className="block hover:text-ivory">Journal</Link>
           <Link to="/prepare" className="block hover:text-ivory">Prepare for Your Journey</Link>
           <Link to="/contact" className="block hover:text-ivory">Contact</Link>
           <Link to="/video-call" className="block hover:text-ivory">Schedule a Video Call</Link>
