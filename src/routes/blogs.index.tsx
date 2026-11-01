@@ -13,7 +13,7 @@ export const Route = createFileRoute("/blogs/")({
   component: BlogsPage,
 });
 
-export const fmtDate = (d: string) => new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+const fmtDate = (d: string) => new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
 
 function BlogsPage() {
   const [cat, setCat] = useState<string | null>(null);
