@@ -24,6 +24,7 @@ const links = [
   { label: "Styles of Travel", to: "/styles" },
   { label: "Trust Center", to: "/trust-center/safety" },
   { label: "Prepare", to: "/prepare" },
+  { label: "Journal", to: "/blogs" },
   { label: "FAQ", to: "/faq" },
   { label: "Video Call", to: "/video-call" },
   { label: "Contact", to: "/contact" },
@@ -46,7 +47,7 @@ export function SiteNav(_: { transparent?: boolean } = {}) {
           </span>
         </Link>
         <nav aria-label="Main" className="hidden items-center gap-5 text-[14px] font-semibold xl:flex">
-          {links.slice(0, 7).map((l) => (
+          {links.slice(0, 8).map((l) => (
             <Link key={l.label} to={l.to} className="text-charcoal/75 transition-colors hover:text-charcoal" activeProps={{ className: "!text-charcoal" }} >{l.label}</Link>
           ))}
         </nav>
