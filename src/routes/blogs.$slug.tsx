@@ -60,6 +60,13 @@ function BlogPage() {
                 {s.body.map((p, i) => <p key={i} className="mt-4 leading-relaxed text-muted-foreground">{p}</p>)}
               </section>
             ))}
+            {b.bookingCta && (
+              <aside className="mt-14 rounded-[2rem] bg-sand/70 p-8 text-center">
+                <p className="text-xs font-bold uppercase tracking-[0.25em] text-muted-foreground">Book with us</p>
+                <p className="mt-3 font-serif text-2xl">{b.bookingCta}</p>
+                <Link to="/design-your-journey" className="mt-5 inline-block rounded-full bg-charcoal px-6 py-3 text-sm font-semibold text-ivory">Design this journey</Link>
+              </aside>
+            )}
           </article>
         </div>
         {related.length > 0 && (
