@@ -27,6 +27,10 @@ import { Route as DestinationsSlugRouteImport } from './routes/destinations.$slu
 import { Route as JourneysSlugRouteImport } from './routes/journeys.$slug'
 import { Route as LegalSlugRouteImport } from './routes/legal.$slug'
 import { Route as PrepareIndexRouteImport } from './routes/prepare.index'
+import { Route as PrepareAltitudeHealthRouteImport } from './routes/prepare.altitude-health'
+import { Route as PrepareGearChecklistRouteImport } from './routes/prepare.gear-checklist'
+import { Route as PrepareNepalVisaRouteImport } from './routes/prepare.nepal-visa'
+import { Route as PrepareVipArrivalRouteImport } from './routes/prepare.vip-arrival'
 import { Route as StylesIndexRouteImport } from './routes/styles.index'
 import { Route as StylesSlugRouteImport } from './routes/styles.$slug'
 import { Route as TrustCenterIndexRouteImport } from './routes/trust-center.index'
@@ -124,6 +128,26 @@ const PrepareIndexRoute = PrepareIndexRouteImport.update({
   path: '/prepare/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrepareAltitudeHealthRoute = PrepareAltitudeHealthRouteImport.update({
+  id: '/prepare/altitude-health',
+  path: '/prepare/altitude-health',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrepareGearChecklistRoute = PrepareGearChecklistRouteImport.update({
+  id: '/prepare/gear-checklist',
+  path: '/prepare/gear-checklist',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrepareNepalVisaRoute = PrepareNepalVisaRouteImport.update({
+  id: '/prepare/nepal-visa',
+  path: '/prepare/nepal-visa',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrepareVipArrivalRoute = PrepareVipArrivalRouteImport.update({
+  id: '/prepare/vip-arrival',
+  path: '/prepare/vip-arrival',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const StylesIndexRoute = StylesIndexRouteImport.update({
   id: '/styles/',
   path: '/styles/',
@@ -177,6 +201,10 @@ export interface FileRoutesByFullPath {
   '/destinations/$slug': typeof DestinationsSlugRoute
   '/journeys/$slug': typeof JourneysSlugRoute
   '/legal/$slug': typeof LegalSlugRoute
+  '/prepare/altitude-health': typeof PrepareAltitudeHealthRoute
+  '/prepare/gear-checklist': typeof PrepareGearChecklistRoute
+  '/prepare/nepal-visa': typeof PrepareNepalVisaRoute
+  '/prepare/vip-arrival': typeof PrepareVipArrivalRoute
   '/styles/$slug': typeof StylesSlugRoute
   '/trust-center/accreditations': typeof TrustCenterAccreditationsRoute
   '/trust-center/guides': typeof TrustCenterGuidesRoute
@@ -202,6 +230,10 @@ export interface FileRoutesByTo {
   '/destinations/$slug': typeof DestinationsSlugRoute
   '/journeys/$slug': typeof JourneysSlugRoute
   '/legal/$slug': typeof LegalSlugRoute
+  '/prepare/altitude-health': typeof PrepareAltitudeHealthRoute
+  '/prepare/gear-checklist': typeof PrepareGearChecklistRoute
+  '/prepare/nepal-visa': typeof PrepareNepalVisaRoute
+  '/prepare/vip-arrival': typeof PrepareVipArrivalRoute
   '/styles/$slug': typeof StylesSlugRoute
   '/trust-center/accreditations': typeof TrustCenterAccreditationsRoute
   '/trust-center/guides': typeof TrustCenterGuidesRoute
@@ -230,6 +262,10 @@ export interface FileRoutesById {
   '/destinations/$slug': typeof DestinationsSlugRoute
   '/journeys/$slug': typeof JourneysSlugRoute
   '/legal/$slug': typeof LegalSlugRoute
+  '/prepare/altitude-health': typeof PrepareAltitudeHealthRoute
+  '/prepare/gear-checklist': typeof PrepareGearChecklistRoute
+  '/prepare/nepal-visa': typeof PrepareNepalVisaRoute
+  '/prepare/vip-arrival': typeof PrepareVipArrivalRoute
   '/styles/$slug': typeof StylesSlugRoute
   '/trust-center/accreditations': typeof TrustCenterAccreditationsRoute
   '/trust-center/guides': typeof TrustCenterGuidesRoute
@@ -258,6 +294,10 @@ export interface FileRouteTypes {
     | '/destinations/$slug'
     | '/journeys/$slug'
     | '/legal/$slug'
+    | '/prepare/altitude-health'
+    | '/prepare/gear-checklist'
+    | '/prepare/nepal-visa'
+    | '/prepare/vip-arrival'
     | '/styles/$slug'
     | '/trust-center/accreditations'
     | '/trust-center/guides'
@@ -283,6 +323,10 @@ export interface FileRouteTypes {
     | '/destinations/$slug'
     | '/journeys/$slug'
     | '/legal/$slug'
+    | '/prepare/altitude-health'
+    | '/prepare/gear-checklist'
+    | '/prepare/nepal-visa'
+    | '/prepare/vip-arrival'
     | '/styles/$slug'
     | '/trust-center/accreditations'
     | '/trust-center/guides'
@@ -310,6 +354,10 @@ export interface FileRouteTypes {
     | '/destinations/$slug'
     | '/journeys/$slug'
     | '/legal/$slug'
+    | '/prepare/altitude-health'
+    | '/prepare/gear-checklist'
+    | '/prepare/nepal-visa'
+    | '/prepare/vip-arrival'
     | '/styles/$slug'
     | '/trust-center/accreditations'
     | '/trust-center/guides'
@@ -337,6 +385,10 @@ export interface RootRouteChildren {
   DestinationsSlugRoute: typeof DestinationsSlugRoute
   JourneysSlugRoute: typeof JourneysSlugRoute
   LegalSlugRoute: typeof LegalSlugRoute
+  PrepareAltitudeHealthRoute: typeof PrepareAltitudeHealthRoute
+  PrepareGearChecklistRoute: typeof PrepareGearChecklistRoute
+  PrepareNepalVisaRoute: typeof PrepareNepalVisaRoute
+  PrepareVipArrivalRoute: typeof PrepareVipArrivalRoute
   StylesSlugRoute: typeof StylesSlugRoute
   BlogsIndexRoute: typeof BlogsIndexRoute
   DestinationsIndexRoute: typeof DestinationsIndexRoute
@@ -472,6 +524,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrepareIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/prepare/altitude-health': {
+      id: '/prepare/altitude-health'
+      path: '/prepare/altitude-health'
+      fullPath: '/prepare/altitude-health'
+      preLoaderRoute: typeof PrepareAltitudeHealthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/prepare/gear-checklist': {
+      id: '/prepare/gear-checklist'
+      path: '/prepare/gear-checklist'
+      fullPath: '/prepare/gear-checklist'
+      preLoaderRoute: typeof PrepareGearChecklistRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/prepare/nepal-visa': {
+      id: '/prepare/nepal-visa'
+      path: '/prepare/nepal-visa'
+      fullPath: '/prepare/nepal-visa'
+      preLoaderRoute: typeof PrepareNepalVisaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/prepare/vip-arrival': {
+      id: '/prepare/vip-arrival'
+      path: '/prepare/vip-arrival'
+      fullPath: '/prepare/vip-arrival'
+      preLoaderRoute: typeof PrepareVipArrivalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/styles/': {
       id: '/styles/'
       path: '/styles'
@@ -570,6 +650,10 @@ const rootRouteChildren: RootRouteChildren = {
   DestinationsSlugRoute: DestinationsSlugRoute,
   JourneysSlugRoute: JourneysSlugRoute,
   LegalSlugRoute: LegalSlugRoute,
+  PrepareAltitudeHealthRoute: PrepareAltitudeHealthRoute,
+  PrepareGearChecklistRoute: PrepareGearChecklistRoute,
+  PrepareNepalVisaRoute: PrepareNepalVisaRoute,
+  PrepareVipArrivalRoute: PrepareVipArrivalRoute,
   StylesSlugRoute: StylesSlugRoute,
   BlogsIndexRoute: BlogsIndexRoute,
   DestinationsIndexRoute: DestinationsIndexRoute,
