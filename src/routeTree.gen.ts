@@ -16,7 +16,6 @@ import { Route as CircuitsRouteImport } from './routes/circuits'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DesignYourJourneyRouteImport } from './routes/design-your-journey'
 import { Route as FaqRouteImport } from './routes/faq'
-import { Route as PrepareRouteImport } from './routes/prepare'
 import { Route as TrustCenterRouteImport } from './routes/trust-center'
 import { Route as VideoCallRouteImport } from './routes/video-call'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
@@ -27,6 +26,7 @@ import { Route as DestinationsIndexRouteImport } from './routes/destinations.ind
 import { Route as DestinationsSlugRouteImport } from './routes/destinations.$slug'
 import { Route as JourneysSlugRouteImport } from './routes/journeys.$slug'
 import { Route as LegalSlugRouteImport } from './routes/legal.$slug'
+import { Route as PrepareIndexRouteImport } from './routes/prepare.index'
 import { Route as StylesIndexRouteImport } from './routes/styles.index'
 import { Route as StylesSlugRouteImport } from './routes/styles.$slug'
 import { Route as TrustCenterIndexRouteImport } from './routes/trust-center.index'
@@ -67,11 +67,6 @@ const DesignYourJourneyRoute = DesignYourJourneyRouteImport.update({
 const FaqRoute = FaqRouteImport.update({
   id: '/faq',
   path: '/faq',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PrepareRoute = PrepareRouteImport.update({
-  id: '/prepare',
-  path: '/prepare',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TrustCenterRoute = TrustCenterRouteImport.update({
@@ -124,6 +119,11 @@ const LegalSlugRoute = LegalSlugRouteImport.update({
   path: '/legal/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrepareIndexRoute = PrepareIndexRouteImport.update({
+  id: '/prepare/',
+  path: '/prepare/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const StylesIndexRoute = StylesIndexRouteImport.update({
   id: '/styles/',
   path: '/styles/',
@@ -169,7 +169,6 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/design-your-journey': typeof DesignYourJourneyRoute
   '/faq': typeof FaqRoute
-  '/prepare': typeof PrepareRoute
   '/trust-center': typeof TrustCenterRouteWithChildren
   '/video-call': typeof VideoCallRoute
   '/admin': typeof AuthenticatedAdminRoute
@@ -185,6 +184,7 @@ export interface FileRoutesByFullPath {
   '/trust-center/sustainability': typeof TrustCenterSustainabilityRoute
   '/blogs/': typeof BlogsIndexRoute
   '/destinations/': typeof DestinationsIndexRoute
+  '/prepare/': typeof PrepareIndexRoute
   '/styles/': typeof StylesIndexRoute
   '/trust-center/': typeof TrustCenterIndexRoute
 }
@@ -195,7 +195,6 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/design-your-journey': typeof DesignYourJourneyRoute
   '/faq': typeof FaqRoute
-  '/prepare': typeof PrepareRoute
   '/video-call': typeof VideoCallRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/blogs/$slug': typeof BlogsSlugRoute
@@ -210,6 +209,7 @@ export interface FileRoutesByTo {
   '/trust-center/sustainability': typeof TrustCenterSustainabilityRoute
   '/blogs': typeof BlogsIndexRoute
   '/destinations': typeof DestinationsIndexRoute
+  '/prepare': typeof PrepareIndexRoute
   '/styles': typeof StylesIndexRoute
   '/trust-center': typeof TrustCenterIndexRoute
 }
@@ -222,7 +222,6 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/design-your-journey': typeof DesignYourJourneyRoute
   '/faq': typeof FaqRoute
-  '/prepare': typeof PrepareRoute
   '/trust-center': typeof TrustCenterRouteWithChildren
   '/video-call': typeof VideoCallRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
@@ -238,6 +237,7 @@ export interface FileRoutesById {
   '/trust-center/sustainability': typeof TrustCenterSustainabilityRoute
   '/blogs/': typeof BlogsIndexRoute
   '/destinations/': typeof DestinationsIndexRoute
+  '/prepare/': typeof PrepareIndexRoute
   '/styles/': typeof StylesIndexRoute
   '/trust-center/': typeof TrustCenterIndexRoute
 }
@@ -250,7 +250,6 @@ export interface FileRouteTypes {
     | '/contact'
     | '/design-your-journey'
     | '/faq'
-    | '/prepare'
     | '/trust-center'
     | '/video-call'
     | '/admin'
@@ -266,6 +265,7 @@ export interface FileRouteTypes {
     | '/trust-center/sustainability'
     | '/blogs/'
     | '/destinations/'
+    | '/prepare/'
     | '/styles/'
     | '/trust-center/'
   fileRoutesByTo: FileRoutesByTo
@@ -276,7 +276,6 @@ export interface FileRouteTypes {
     | '/contact'
     | '/design-your-journey'
     | '/faq'
-    | '/prepare'
     | '/video-call'
     | '/admin'
     | '/blogs/$slug'
@@ -291,6 +290,7 @@ export interface FileRouteTypes {
     | '/trust-center/sustainability'
     | '/blogs'
     | '/destinations'
+    | '/prepare'
     | '/styles'
     | '/trust-center'
   id:
@@ -302,7 +302,6 @@ export interface FileRouteTypes {
     | '/contact'
     | '/design-your-journey'
     | '/faq'
-    | '/prepare'
     | '/trust-center'
     | '/video-call'
     | '/_authenticated/admin'
@@ -318,6 +317,7 @@ export interface FileRouteTypes {
     | '/trust-center/sustainability'
     | '/blogs/'
     | '/destinations/'
+    | '/prepare/'
     | '/styles/'
     | '/trust-center/'
   fileRoutesById: FileRoutesById
@@ -330,7 +330,6 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   DesignYourJourneyRoute: typeof DesignYourJourneyRoute
   FaqRoute: typeof FaqRoute
-  PrepareRoute: typeof PrepareRoute
   TrustCenterRoute: typeof TrustCenterRouteWithChildren
   VideoCallRoute: typeof VideoCallRoute
   BlogsSlugRoute: typeof BlogsSlugRoute
@@ -341,6 +340,7 @@ export interface RootRouteChildren {
   StylesSlugRoute: typeof StylesSlugRoute
   BlogsIndexRoute: typeof BlogsIndexRoute
   DestinationsIndexRoute: typeof DestinationsIndexRoute
+  PrepareIndexRoute: typeof PrepareIndexRoute
   StylesIndexRoute: typeof StylesIndexRoute
 }
 
@@ -393,13 +393,6 @@ declare module '@tanstack/react-router' {
       path: '/faq'
       fullPath: '/faq'
       preLoaderRoute: typeof FaqRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/prepare': {
-      id: '/prepare'
-      path: '/prepare'
-      fullPath: '/prepare'
-      preLoaderRoute: typeof PrepareRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/trust-center': {
@@ -470,6 +463,13 @@ declare module '@tanstack/react-router' {
       path: '/legal/$slug'
       fullPath: '/legal/$slug'
       preLoaderRoute: typeof LegalSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/prepare/': {
+      id: '/prepare/'
+      path: '/prepare'
+      fullPath: '/prepare/'
+      preLoaderRoute: typeof PrepareIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/styles/': {
@@ -563,7 +563,6 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   DesignYourJourneyRoute: DesignYourJourneyRoute,
   FaqRoute: FaqRoute,
-  PrepareRoute: PrepareRoute,
   TrustCenterRoute: TrustCenterRouteWithChildren,
   VideoCallRoute: VideoCallRoute,
   BlogsSlugRoute: BlogsSlugRoute,
@@ -574,6 +573,7 @@ const rootRouteChildren: RootRouteChildren = {
   StylesSlugRoute: StylesSlugRoute,
   BlogsIndexRoute: BlogsIndexRoute,
   DestinationsIndexRoute: DestinationsIndexRoute,
+  PrepareIndexRoute: PrepareIndexRoute,
   StylesIndexRoute: StylesIndexRoute,
 }
 export const routeTree = rootRouteImport
