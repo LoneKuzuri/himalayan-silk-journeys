@@ -3,6 +3,9 @@ import heli from "@/assets/heli.jpg";
 import mustang from "@/assets/mustang.jpg";
 import chitwan from "@/assets/chitwan.jpg";
 import suite from "@/assets/suite.jpg";
+import nagarkot from "@/assets/nagarkot.jpg";
+import ubud from "@/assets/ubud.jpg";
+import patagonia from "@/assets/patagonia.jpg";
 
 export type Blog = {
   slug: string;
@@ -15,9 +18,11 @@ export type Blog = {
   excerpt: string;
   sections: { heading: string; body: string[] }[];
   related: string[];
+  /** Optional "Book with us" package name — links to the trip builder. */
+  bookingCta?: string;
 };
 
-export const BLOG_CATEGORIES = ["Trekking Guides", "Altitude & Health", "Luxury Wildlife", "Himalayan Culture", "Route Preparation"];
+export const BLOG_CATEGORIES = ["Travel Journal", "Trekking Guides", "Altitude & Health", "Luxury Wildlife", "Himalayan Culture", "Route Preparation"];
 
 export const blogs: Blog[] = [
   {
