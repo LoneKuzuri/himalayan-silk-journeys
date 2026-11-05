@@ -177,3 +177,30 @@
 .ribbon-track { animation: ribbon-scroll 60s linear infinite; }
 .ribbon:hover .ribbon-track, .ribbon:focus-within .ribbon-track { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { .ribbon-track { animation: none; } .ribbon { overflow-x: auto; } }
+
+/* ---- Scene animations ---- */
+@keyframes drift { from { transform: translate3d(0,0,0); } to { transform: translate3d(-50%,0,0); } }
+@keyframes cloud { from { transform: translate3d(-20vw,0,0); } to { transform: translate3d(110vw,0,0); } }
+@keyframes sunpulse { 0%,100% { transform: translateX(-50%) scale(1); opacity: .8; } 50% { transform: translateX(-50%) scale(1.15); opacity: 1; } }
+@keyframes walk-l { from { left: 110%; } to { left: -20%; } }
+@keyframes walk-r { from { left: -20%; transform: scaleX(-1); } to { left: 110%; transform: scaleX(-1); } }
+@keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes graze { 0%,100% { transform: rotate(0); } 50% { transform: rotate(4deg); } }
+@keyframes glide { 0% { left: -15%; transform: translateY(0); } 50% { transform: translateY(30px); } 100% { left: 110%; transform: translateY(0); } }
+@keyframes fly { 0% { left: 110%; transform: translateY(0); } 50% { transform: translateY(-12px); } 100% { left: -15%; transform: translateY(0); } }
+@keyframes ride { from { left: -15%; } to { left: 110%; } }
+.anim-drift { animation: drift 40s linear infinite; }
+.anim-drift-slow { animation: drift 90s linear infinite; }
+.anim-cloud { left: 0; animation: cloud 40s linear infinite; }
+.anim-sun { animation: sunpulse 8s ease-in-out infinite; }
+.anim-walk-l { animation: walk-l 45s linear infinite; }
+.anim-walk-r { animation: walk-r 50s linear infinite; }
+.anim-graze { animation: graze 3s ease-in-out infinite; transform-origin: bottom left; }
+.anim-glide { animation: glide 34s ease-in-out infinite; }
+.anim-fly { animation: fly 22s linear infinite; }
+.anim-ride { animation: ride 28s linear infinite; }
+.anim-ride-fast { animation: ride 14s linear infinite; animation-delay: -6s; }
+@media (prefers-reduced-motion: reduce) {
+  .anim-drift, .anim-drift-slow, .anim-cloud, .anim-sun, .anim-walk-l, .anim-walk-r, .anim-graze, .anim-glide, .anim-fly, .anim-ride, .anim-ride-fast { animation: none; }
+}
+html, body { overflow-x: clip; }

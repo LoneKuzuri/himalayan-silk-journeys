@@ -126,3 +126,6 @@ export const blogs: Blog[] = [
     bookingCta: "Patagonia Wild — Torres del Paine & El Calafate — 11 Days",
   },
 ];
+
+import { sherpaBlog } from "@/lib/blog-sherpa";
+blogs.unshift(sherpaBlog);
