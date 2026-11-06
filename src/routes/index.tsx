@@ -12,6 +12,7 @@ import suite from "@/assets/suite.jpg";
 import heli from "@/assets/heli.jpg";
 import sherpa from "@/assets/sherpa.jpg";
 import founder from "@/assets/founder.jpg";
+import { MountainBackdrop, ColorRevealImage } from "@/components/AnimatedScenes";
 import everest from "@/assets/everest.jpg";
 import annapurna from "@/assets/annapurna.jpg";
 import mustang from "@/assets/mustang.jpg";
@@ -148,11 +149,12 @@ const pillars = [
 
 function Pillars() {
   return (
-    <section className="bg-sand px-6 py-20 text-center">
-      <span className="inline-flex items-center gap-2 rounded-full bg-ivory px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em]"><span aria-hidden className="h-1.5 w-1.5 rounded-full bg-brass" />Why Himavat</span>
-      <h2 className="reveal mt-5 text-4xl md:text-6xl">One journey. Every comfort.</h2>
-      <p className="reveal mx-auto mt-4 max-w-2xl text-muted-foreground">Lodges, flights, guides and medical planning handled as one — so the only thing you carry is a day pack.</p>
-      <ul className="reveal mx-auto mt-10 grid max-w-3xl grid-cols-2 gap-2 rounded-[2rem] bg-ivory p-3 shadow-xl md:grid-cols-4">
+    <section className="relative isolate overflow-hidden bg-sand px-6 py-20 text-center">
+      <MountainBackdrop />
+      <span className="relative inline-flex"><span className="inline-flex items-center gap-2 rounded-full bg-ivory px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em]"><span aria-hidden className="h-1.5 w-1.5 rounded-full bg-brass" />Why Himavat</span></span>
+      <h2 className="reveal relative mt-5 text-4xl md:text-6xl">One journey. Every comfort.</h2>
+      <p className="reveal relative mx-auto mt-4 max-w-2xl text-muted-foreground">Lodges, flights, guides and medical planning handled as one — so the only thing you carry is a day pack.</p>
+      <ul className="reveal relative mx-auto mt-10 grid max-w-3xl grid-cols-2 gap-2 rounded-[2rem] bg-ivory p-3 shadow-xl md:grid-cols-4">
         {pillars.map((p) => (
           <li key={p.t} className="rounded-3xl px-3 py-5 hover:bg-sand">
             <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="mx-auto h-6 w-6 text-charcoal">{p.icon}</svg>
@@ -381,7 +383,7 @@ function Founder() {
     <section className="bg-ivory px-6 py-24">
       <div className="mx-auto grid max-w-6xl items-center gap-16 md:grid-cols-2">
         <div className="reveal mx-auto w-full max-w-md overflow-hidden rounded-t-full rounded-b-[3rem]">
-          <img src={founder} alt="Pemba Dorje, founder" loading="lazy" width={1024} height={1280} className="aspect-[4/5] w-full object-cover" />
+          <ColorRevealImage src={founder} alt="Pemba Dorje, founder" width={1024} height={1280} />
         </div>
         <div className="reveal">
           <Script>A personal promise</Script>

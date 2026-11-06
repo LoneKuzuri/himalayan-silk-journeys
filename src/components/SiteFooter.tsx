@@ -1,6 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { WhatsAppIcon, waLink } from "@/components/WhatsAppIcon";
 import { SITE } from "@/lib/site-config";
+import { FooterPanorama } from "@/components/AnimatedScenes";
+import logo from "@/assets/himavat-logo.png.asset.json";
 import { destinations, travelStyles } from "@/lib/landings";
 
 export const POLICY_LINKS = [["terms", "Booking Terms"], ["cancellation", "Cancellation & Refunds"], ["weather", "Weather Contingency"], ["privacy", "Privacy Policy"]] as const;
@@ -8,11 +10,12 @@ export const POLICY_LINKS = [["terms", "Booking Terms"], ["cancellation", "Cance
 export function SiteFooter() {
   const h = "mb-4 text-xs font-bold uppercase tracking-[0.25em] text-sun";
   return (
+    <>
+    <FooterPanorama />
     <footer className="bg-charcoal px-6 pb-10 pt-20 text-ivory/75">
       <div className="mx-auto grid max-w-7xl gap-12 sm:grid-cols-2 lg:grid-cols-5">
         <div className="lg:col-span-1">
-          <p className="font-serif text-3xl font-semibold text-ivory">Himavat</p>
-          <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.3em] text-sun">Journeys · Nepal</p>
+          <img src={logo.url} alt="Himavat Journeys Nepal" width={160} height={160} loading="lazy" className="h-28 w-28 rounded-2xl bg-ivory object-contain p-1" />
           <p className="mt-6 max-w-xs text-sm">Private, comfort-led Himalayan journeys since 2006.</p>
         </div>
         <nav aria-label="Destinations" className="space-y-2 text-sm">
@@ -53,5 +56,6 @@ export function SiteFooter() {
         </nav>
       </div>
     </footer>
+    </>
   );
 }
