@@ -9,16 +9,19 @@ import logo from "@/assets/himavat-logo.png.asset.json";
 export function CurrencySelect({ className = "" }: { className?: string }) {
   const { currency, setCurrency } = useCurrency();
   return (
+    <span className={`relative inline-flex ${className}`}>
     <select
       aria-label="Currency"
       value={currency}
       onChange={(e) => setCurrency(e.target.value as Currency)}
-      className={`cursor-pointer rounded-full border border-border bg-transparent px-3 py-2 text-sm font-semibold outline-none ${className}`}
+      className="w-full cursor-pointer appearance-none rounded-full border border-border bg-transparent py-2 pl-3 pr-7 text-sm font-semibold outline-none [-webkit-appearance:none]"
     >
       {(Object.keys(CURRENCIES) as Currency[]).map((c) => (
         <option key={c} value={c} className="text-charcoal">{c} {CURRENCIES[c].symbol}</option>
       ))}
     </select>
+    <span aria-hidden className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs">▾</span>
+    </span>
   );
 }
 

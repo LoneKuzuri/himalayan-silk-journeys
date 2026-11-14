@@ -7,3 +7,6 @@
 - [x] Journal entries: Nagarkot, Ubud, Patagonia stories published with images + booking CTAs
 - [x] Stage 5: Prepare hub + gear checklist, visa, altitude, VIP arrival guides
 - [ ] Launch pass: TouristTrip JSON-LD, sitemap/robots, lazy-image sweep, favicon/apple-touch, branded 404, GA4 check, final link sweep (TravelAgency JSON-LD, GA4 config + consent done)
+- Sherpa heritage article: editorial voice, sources (done; real author review pending)
+- AI weekly inquiry summary in admin (done)
+- Safari/Firefox check (done in test engines; real devices pending)

@@ -2,6 +2,8 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Fragment, useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { useServerFn } from "@tanstack/react-start";
+import { generateWeeklySummary } from "@/lib/weekly-summary.functions";
 
 export const Route = createFileRoute("/_authenticated/admin")({
   head: () => ({
@@ -126,6 +128,8 @@ function AdminPage() {
           </div>
         ))}
       </section>
+
+      <WeeklySummary />
 
       <nav role="tablist" className="flex flex-wrap gap-1 border-b">
         {TABS.map((t) => (
@@ -268,5 +272,40 @@ function LeadDetails({ table, lead }: { table: TableName; lead: Lead }) {
         {state === "saved" && <span role="status" className="ml-2 text-muted-foreground">Saved</span>}
       </div>
     </div>
+  );
+}
+
+function WeeklySummary() {
+  const run = useServerFn(generateWeeklySummary);
+  const [state, setState] = useState<{ loading: boolean; error?: string | undefined; summary?: string | undefined; at?: string | undefined }>({ loading: false });
+  return (
+    <section className="rounded-lg border bg-card p-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="font-semibold">AI weekly summary</h2>
+        <button
+          disabled={state.loading}
+          onClick={async () => {
+            setState((s) => ({ ...s, loading: true, error: undefined }));
+            try {
+              const r = await run();
+              setState({ loading: false, summary: r.summary, at: r.generatedAt });
+            } catch (e) {
+              setState((s) => ({ ...s, loading: false, error: (e as Error).message }));
+            }
+          }}
+          className="rounded bg-primary px-3 py-1.5 text-primary-foreground disabled:opacity-50"
+        >
+          {state.loading ? "Generating…" : state.summary ? "Regenerate" : "Generate summary"}
+        </button>
+      </div>
+      <p className="mt-1 text-muted-foreground">Requested journeys and travel dates from the last 7 days of inquiries.</p>
+      {state.error && <p role="alert" className="mt-3 text-destructive">{state.error}</p>}
+      {state.summary && (
+        <div className="mt-3">
+          <p className="whitespace-pre-wrap leading-relaxed">{state.summary.replace(/\*\*|^#+\s*/gm, "")}</p>
+          {state.at && <p className="mt-2 text-xs text-muted-foreground">Generated {new Date(state.at).toLocaleString()}</p>}
+        </div>
+      )}
+    </section>
   );
 }
