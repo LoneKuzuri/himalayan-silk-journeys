@@ -1,6 +1,7 @@
 import { createFileRoute, Link, Outlet } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { SiteNav } from "@/components/SiteNav";
+import { SiteFooter } from "@/components/SiteFooter";
 
 export const Route = createFileRoute("/trust-center")({
   component: TrustLayout,
@@ -26,9 +27,7 @@ function TrustLayout() {
         </div>
       </nav>
       <main id="main"><Outlet /></main>
-      <footer className="border-t border-brass/40 px-6 py-10 text-center text-xs text-muted-foreground">
-        © 2026 Himavat Journeys Pvt. Ltd. · Lazimpat, Kathmandu · journeys@himavat.com
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

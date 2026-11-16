@@ -30,6 +30,7 @@ function Contact() {
     e.preventDefault();
     setError("");
     const f = new FormData(e.currentTarget);
+    if (f.get("website")) return setStatus("done");
     const g = (k: string) => ((f.get(k) as string) || "").trim() || undefined;
     const p = schema.safeParse({ name: g("name") ?? "", email: g("email") ?? "", whatsapp: g("whatsapp"), subject: g("subject"), message: g("message") ?? "" });
     if (!p.success) return setError(p.error.issues[0]?.message ?? "Please check the form");
@@ -67,6 +68,7 @@ function Contact() {
             </div>
           ) : (
             <form onSubmit={submit} className="space-y-4" noValidate>
+        <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
               <h2 className="text-3xl">Send a message</h2>
               <label className="block"><span className="mb-1 block text-sm font-bold">Full name</span><input name="name" autoComplete="name" maxLength={100} className={field} /></label>
               <div className="grid gap-4 sm:grid-cols-2">

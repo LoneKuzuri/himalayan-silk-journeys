@@ -18,7 +18,9 @@ export const Route = createFileRoute("/blogs/$slug")({
     if (!loaderData) return { meta: [{ title: "Story not found — Himavat Journeys" }, { name: "robots", content: "noindex" }] };
     const b = loaderData.blog;
     const t = `${b.title} | Himavat Journeys`;
-    return { meta: [{ title: t }, { name: "description", content: b.excerpt }, { property: "og:title", content: t }, { property: "og:description", content: b.excerpt }, { property: "og:type", content: "article" }, { name: "twitter:card", content: "summary_large_image" }] };
+    return { meta: [{ title: t }, { name: "description", content: b.excerpt }, { property: "og:title", content: t }, { property: "og:description", content: b.excerpt }, { property: "og:type", content: "article" }, { name: "twitter:card", content: "summary_large_image" }, { property: "og:url", content: `https://himalayan-silk-journeys.lovable.app/blogs/${b.slug}` }],
+      links: [{ rel: "canonical", href: `https://himalayan-silk-journeys.lovable.app/blogs/${b.slug}` }],
+      scripts: [{ type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "BlogPosting", headline: b.title, description: b.excerpt, datePublished: b.date, author: { "@type": "Organization", name: b.author }, publisher: { "@type": "Organization", name: "Himavat Journeys" }, mainEntityOfPage: `https://himalayan-silk-journeys.lovable.app/blogs/${b.slug}` }) }] };
   },
   notFoundComponent: () => (
     <main className="flex min-h-[60vh] flex-col items-center justify-center gap-4 bg-ivory text-center">

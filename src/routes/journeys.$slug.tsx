@@ -10,7 +10,8 @@ import { getTour } from "@/lib/tours";
 import { SITE } from "@/lib/site-config";
 import { WhatsAppIcon, waLink } from "@/components/WhatsAppIcon";
 import { useCurrency } from "@/lib/currency";
-import { CurrencySelect } from "@/components/SiteNav";
+import { CurrencySelect, SiteNav } from "@/components/SiteNav";
+import { SiteFooter } from "@/components/SiteFooter";
 
 export const Route = createFileRoute("/journeys/$slug")({
   loader: ({ params }) => {
@@ -119,6 +120,7 @@ function BookingPanel() {
     setError("");
     const f = new FormData(e.currentTarget);
     const s = (k: string) => (f.get(k) as string) || undefined;
+    if (f.get("website")) return setStatus("done");
     const parsed = inquirySchema.safeParse({
       name: s("name") ?? "", email: s("email") ?? "", whatsapp: s("whatsapp"), departure_date: date || undefined,
       preferred_dates: s("preferred_dates"), party_size: guests, dietary_needs: s("dietary_needs"), special_requests: s("special_requests"),
@@ -143,6 +145,7 @@ function BookingPanel() {
 
   return (
     <form onSubmit={submit} className="space-y-5">
+      <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
       <div className="flex items-baseline justify-between">
         <p className="font-serif text-3xl">From {format(EVEREST.fromUsd)}</p>
         <span className="text-xs text-muted-foreground">per guest</span>
@@ -209,13 +212,11 @@ function TourPage() {
   return (
     <main className="bg-ivory pb-24 lg:pb-0">
       <SummaryBar show={scrolled} />
+      <SiteNav />
 
       <section className="relative h-[85svh] min-h-[520px] overflow-hidden">
         <img src={tour.hero} alt={tour.heroAlt} width={1920} height={1088} className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-b from-charcoal/50 via-transparent to-charcoal/80" />
-        <Link to="/" className="absolute left-6 top-6 z-10 text-ivory md:left-10">
-          <span className="font-serif text-2xl tracking-[0.18em]">HIMAVAT</span>
-        </Link>
         <div className="absolute inset-x-0 bottom-0 mx-auto max-w-7xl px-6 pb-14 text-ivory">
           <p className="text-[11px] uppercase tracking-[0.35em] text-brass">{tour.eyebrow}</p>
           <h1 className="mt-4 max-w-4xl text-5xl leading-[1.05] md:text-7xl">{EVEREST.title}</h1>
@@ -333,6 +334,7 @@ function TourPage() {
           </div>
         </div>
       )}
+      <SiteFooter />
     </main>
   );
 }

@@ -1,5 +1,4 @@
-import { createFileRoute, notFound } from "@tanstack/react-router";
-import { useEffect } from "react";
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { journeys } from "@/lib/journeys";
 import { getTour } from "@/lib/tours";
 import { SITE } from "@/lib/site-config";
@@ -29,14 +28,11 @@ export const Route = createFileRoute("/brochure/$slug")({
 function Brochure() {
   const { j, tour } = Route.useLoaderData();
   const { format, currency } = useCurrency();
-  useEffect(() => {
-    const t = setTimeout(() => window.print(), 600);
-    return () => clearTimeout(t);
-  }, [currency]);
 
   return (
     <main className="mx-auto max-w-3xl bg-background px-10 py-12 text-foreground print:p-0">
-      <div className="mb-8 flex justify-end gap-3 print:hidden">
+      <div className="mb-8 flex items-center justify-between gap-3 print:hidden">
+        <Link to="/journeys/$slug" params={{ slug: j.slug }} className="text-sm font-semibold underline">← Back to journey</Link>
         <button onClick={() => window.print()} className="bg-charcoal px-5 py-2.5 text-sm text-ivory rounded-full font-semibold">Save as PDF / Print</button>
       </div>
       <header className="border-b border-brass pb-6">

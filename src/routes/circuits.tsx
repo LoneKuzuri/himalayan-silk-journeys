@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { SiteNav } from "@/components/SiteNav";
+import { SiteFooter } from "@/components/SiteFooter";
 import { journeys, STYLES, MONTHS } from "@/lib/journeys";
 import { useCurrency } from "@/lib/currency";
 
@@ -14,6 +15,11 @@ export const Route = createFileRoute("/circuits")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+  }),
+  validateSearch: (s: Record<string, unknown>): { destination?: string | undefined; duration?: string | undefined; month?: string | undefined } => ({
+    destination: typeof s["destination"] === "string" ? s["destination"] : undefined,
+    duration: typeof s["duration"] === "string" ? s["duration"] : undefined,
+    month: typeof s["month"] === "string" ? s["month"] : undefined,
   }),
   component: Circuits,
 });
@@ -29,10 +35,11 @@ function Chip({ on, onClick, label }: { on: boolean; onClick: () => void; label:
 
 function Circuits() {
   const { format } = useCurrency();
-  const [dest, setDest] = useState<string | null>(null);
-  const [dur, setDur] = useState<string | null>(null);
+  const sp = Route.useSearch();
+  const [dest, setDest] = useState<string | null>(sp.destination && DESTS.includes(sp.destination) ? sp.destination : null);
+  const [dur, setDur] = useState<string | null>(DURS.some((d) => d[0] === sp.duration) ? sp.duration! : null);
   const [style, setStyle] = useState<string | null>(null);
-  const [month, setMonth] = useState<string | null>(null);
+  const [month, setMonth] = useState<string | null>(sp.month && (MONTHS as readonly string[]).includes(sp.month) ? sp.month : null);
 
   const list = useMemo(() => journeys.filter((j) => {
     if (dest && j.region !== dest) return false;
@@ -96,6 +103,7 @@ function Circuits() {
           </div>
         )}
       </main>
+      <SiteFooter />
     </div>
   );
 }

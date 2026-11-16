@@ -16,6 +16,7 @@ import { Route as CircuitsRouteImport } from './routes/circuits'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DesignYourJourneyRouteImport } from './routes/design-your-journey'
 import { Route as FaqRouteImport } from './routes/faq'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TrustCenterRouteImport } from './routes/trust-center'
 import { Route as VideoCallRouteImport } from './routes/video-call'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
@@ -71,6 +72,11 @@ const DesignYourJourneyRoute = DesignYourJourneyRouteImport.update({
 const FaqRoute = FaqRouteImport.update({
   id: '/faq',
   path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TrustCenterRoute = TrustCenterRouteImport.update({
@@ -193,6 +199,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/design-your-journey': typeof DesignYourJourneyRoute
   '/faq': typeof FaqRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/trust-center': typeof TrustCenterRouteWithChildren
   '/video-call': typeof VideoCallRoute
   '/admin': typeof AuthenticatedAdminRoute
@@ -223,6 +230,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/design-your-journey': typeof DesignYourJourneyRoute
   '/faq': typeof FaqRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/video-call': typeof VideoCallRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/blogs/$slug': typeof BlogsSlugRoute
@@ -254,6 +262,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/design-your-journey': typeof DesignYourJourneyRoute
   '/faq': typeof FaqRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/trust-center': typeof TrustCenterRouteWithChildren
   '/video-call': typeof VideoCallRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
@@ -286,6 +295,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/design-your-journey'
     | '/faq'
+    | '/sitemap.xml'
     | '/trust-center'
     | '/video-call'
     | '/admin'
@@ -316,6 +326,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/design-your-journey'
     | '/faq'
+    | '/sitemap.xml'
     | '/video-call'
     | '/admin'
     | '/blogs/$slug'
@@ -346,6 +357,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/design-your-journey'
     | '/faq'
+    | '/sitemap.xml'
     | '/trust-center'
     | '/video-call'
     | '/_authenticated/admin'
@@ -378,6 +390,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   DesignYourJourneyRoute: typeof DesignYourJourneyRoute
   FaqRoute: typeof FaqRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TrustCenterRoute: typeof TrustCenterRouteWithChildren
   VideoCallRoute: typeof VideoCallRoute
   BlogsSlugRoute: typeof BlogsSlugRoute
@@ -445,6 +458,13 @@ declare module '@tanstack/react-router' {
       path: '/faq'
       fullPath: '/faq'
       preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/trust-center': {
@@ -643,6 +663,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   DesignYourJourneyRoute: DesignYourJourneyRoute,
   FaqRoute: FaqRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   TrustCenterRoute: TrustCenterRouteWithChildren,
   VideoCallRoute: VideoCallRoute,
   BlogsSlugRoute: BlogsSlugRoute,

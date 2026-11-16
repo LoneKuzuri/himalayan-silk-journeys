@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 import { journeys, type Journey } from "@/lib/journeys";
 import { SiteNav } from "@/components/SiteNav";
@@ -76,6 +76,7 @@ function Hero() {
   const [season, setSeason] = useState(2);
   const s = seasons[season]!;
   const featured = journeys[s.pick]!;
+  const navigate = useNavigate();
   const sel = "w-full appearance-none bg-transparent text-[15px] font-semibold text-charcoal outline-none cursor-pointer";
   return (
     <section id="top" className="relative overflow-hidden bg-charcoal text-ivory">
@@ -93,7 +94,15 @@ function Hero() {
             Wake to first light on Everest from a heated suite. Boutique lodges, private guides and helicopter connections — composed entirely around you.
           </p>
           <form
-            onSubmit={(e) => { e.preventDefault(); document.getElementById("circuits")?.scrollIntoView({ behavior: "smooth" }); }}
+            onSubmit={(e) => {
+              e.preventDefault();
+              const f = new FormData(e.currentTarget);
+              const v = (k: string) => (f.get(k) as string) || undefined;
+              const destMap: Record<string, string> = { "Upper Mustang": "Mustang", "Kathmandu Valley": "Kathmandu" };
+              const durMap: Record<string, string> = { "4–6 days": "Up to 6 days", "7–10 days": "7–10 days" };
+              const d = v("Destination"); const du = v("Duration"); const m = v("Travel month");
+              navigate({ to: "/circuits", search: { destination: d ? destMap[d] ?? d : undefined, duration: du ? durMap[du] : undefined, month: m ? m.slice(0, 3) : undefined } });
+            }}
             className="mt-8 grid grid-cols-1 gap-1 rounded-[1.75rem] bg-ivory p-2 shadow-2xl sm:grid-cols-[1fr_1fr_1fr_auto]"
           >
             {[
@@ -103,7 +112,7 @@ function Hero() {
             ].map(([label, opts]) => (
               <label key={label as string} className="rounded-2xl px-5 py-2.5 hover:bg-sand">
                 <span className="block text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">{label as string}</span>
-                <select className={sel} defaultValue="">
+                <select name={label as string} className={sel} defaultValue="">
                   <option value="">Any</option>
                   {(opts as string[]).map((o) => <option key={o}>{o}</option>)}
                 </select>
