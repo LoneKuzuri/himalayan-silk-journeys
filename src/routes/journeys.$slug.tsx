@@ -172,6 +172,7 @@ function BookingPanel() {
       <button disabled={status === "sending"} className="w-full bg-charcoal py-4 text-sm text-ivory transition-colors hover:bg-brass disabled:opacity-60 rounded-full font-semibold">
         {status === "sending" ? "Sending…" : "Request Custom Quote"}
       </button>
+      <Link to="/checkout/$slug" params={{ slug: EVEREST.slug }} search={{ guests, date }} className="flex w-full items-center justify-center rounded-full bg-brass py-3.5 text-sm font-semibold text-ivory">Reserve with 25% deposit</Link>
       <a href={waLink(`Hello, I'd like to discuss ${EVEREST.title}.`)} className="flex w-full items-center justify-center gap-2 border border-brass py-3.5 text-sm text-brass rounded-full font-semibold">
         <WhatsAppIcon className="h-4 w-4" /> Chat on WhatsApp
       </a>

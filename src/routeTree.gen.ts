@@ -23,6 +23,7 @@ import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/
 import { Route as BlogsIndexRouteImport } from './routes/blogs.index'
 import { Route as BlogsSlugRouteImport } from './routes/blogs.$slug'
 import { Route as BrochureSlugRouteImport } from './routes/brochure.$slug'
+import { Route as CheckoutSlugRouteImport } from './routes/checkout.$slug'
 import { Route as DestinationsIndexRouteImport } from './routes/destinations.index'
 import { Route as DestinationsSlugRouteImport } from './routes/destinations.$slug'
 import { Route as JourneysSlugRouteImport } from './routes/journeys.$slug'
@@ -107,6 +108,11 @@ const BlogsSlugRoute = BlogsSlugRouteImport.update({
 const BrochureSlugRoute = BrochureSlugRouteImport.update({
   id: '/brochure/$slug',
   path: '/brochure/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CheckoutSlugRoute = CheckoutSlugRouteImport.update({
+  id: '/checkout/$slug',
+  path: '/checkout/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DestinationsIndexRoute = DestinationsIndexRouteImport.update({
@@ -205,6 +211,7 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AuthenticatedAdminRoute
   '/blogs/$slug': typeof BlogsSlugRoute
   '/brochure/$slug': typeof BrochureSlugRoute
+  '/checkout/$slug': typeof CheckoutSlugRoute
   '/destinations/$slug': typeof DestinationsSlugRoute
   '/journeys/$slug': typeof JourneysSlugRoute
   '/legal/$slug': typeof LegalSlugRoute
@@ -235,6 +242,7 @@ export interface FileRoutesByTo {
   '/admin': typeof AuthenticatedAdminRoute
   '/blogs/$slug': typeof BlogsSlugRoute
   '/brochure/$slug': typeof BrochureSlugRoute
+  '/checkout/$slug': typeof CheckoutSlugRoute
   '/destinations/$slug': typeof DestinationsSlugRoute
   '/journeys/$slug': typeof JourneysSlugRoute
   '/legal/$slug': typeof LegalSlugRoute
@@ -268,6 +276,7 @@ export interface FileRoutesById {
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/blogs/$slug': typeof BlogsSlugRoute
   '/brochure/$slug': typeof BrochureSlugRoute
+  '/checkout/$slug': typeof CheckoutSlugRoute
   '/destinations/$slug': typeof DestinationsSlugRoute
   '/journeys/$slug': typeof JourneysSlugRoute
   '/legal/$slug': typeof LegalSlugRoute
@@ -301,6 +310,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/blogs/$slug'
     | '/brochure/$slug'
+    | '/checkout/$slug'
     | '/destinations/$slug'
     | '/journeys/$slug'
     | '/legal/$slug'
@@ -331,6 +341,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/blogs/$slug'
     | '/brochure/$slug'
+    | '/checkout/$slug'
     | '/destinations/$slug'
     | '/journeys/$slug'
     | '/legal/$slug'
@@ -363,6 +374,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin'
     | '/blogs/$slug'
     | '/brochure/$slug'
+    | '/checkout/$slug'
     | '/destinations/$slug'
     | '/journeys/$slug'
     | '/legal/$slug'
@@ -395,6 +407,7 @@ export interface RootRouteChildren {
   VideoCallRoute: typeof VideoCallRoute
   BlogsSlugRoute: typeof BlogsSlugRoute
   BrochureSlugRoute: typeof BrochureSlugRoute
+  CheckoutSlugRoute: typeof CheckoutSlugRoute
   DestinationsSlugRoute: typeof DestinationsSlugRoute
   JourneysSlugRoute: typeof JourneysSlugRoute
   LegalSlugRoute: typeof LegalSlugRoute
@@ -507,6 +520,13 @@ declare module '@tanstack/react-router' {
       path: '/brochure/$slug'
       fullPath: '/brochure/$slug'
       preLoaderRoute: typeof BrochureSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/checkout/$slug': {
+      id: '/checkout/$slug'
+      path: '/checkout/$slug'
+      fullPath: '/checkout/$slug'
+      preLoaderRoute: typeof CheckoutSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/destinations/': {
@@ -668,6 +688,7 @@ const rootRouteChildren: RootRouteChildren = {
   VideoCallRoute: VideoCallRoute,
   BlogsSlugRoute: BlogsSlugRoute,
   BrochureSlugRoute: BrochureSlugRoute,
+  CheckoutSlugRoute: CheckoutSlugRoute,
   DestinationsSlugRoute: DestinationsSlugRoute,
   JourneysSlugRoute: JourneysSlugRoute,
   LegalSlugRoute: LegalSlugRoute,

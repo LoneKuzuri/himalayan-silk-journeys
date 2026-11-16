@@ -119,6 +119,54 @@ export type Database = {
         }
         Relationships: []
       }
+      demo_payments: {
+        Row: {
+          amount_usd: number
+          card_brand: string | null
+          card_last4: string | null
+          created_at: string
+          currency: string
+          departure_date: string | null
+          email: string
+          guests: number
+          id: string
+          name: string
+          reference: string
+          status: string
+          tour_slug: string
+        }
+        Insert: {
+          amount_usd: number
+          card_brand?: string | null
+          card_last4?: string | null
+          created_at?: string
+          currency?: string
+          departure_date?: string | null
+          email: string
+          guests?: number
+          id?: string
+          name: string
+          reference: string
+          status?: string
+          tour_slug: string
+        }
+        Update: {
+          amount_usd?: number
+          card_brand?: string | null
+          card_last4?: string | null
+          created_at?: string
+          currency?: string
+          departure_date?: string | null
+          email?: string
+          guests?: number
+          id?: string
+          name?: string
+          reference?: string
+          status?: string
+          tour_slug?: string
+        }
+        Relationships: []
+      }
       tour_inquiries: {
         Row: {
           created_at: string
