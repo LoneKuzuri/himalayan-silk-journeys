@@ -9,7 +9,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { cardBrand, depositUsd, expiryValid, luhn, simulateCharge } from "@/lib/demo-payment";
 
 export const Route = createFileRoute("/checkout/$slug")({
-  validateSearch: (s: Record<string, unknown>) => ({ guests: Math.min(20, Math.max(1, Number(s.guests) || 2)), date: typeof s.date === "string" ? s.date : "" }),
+  validateSearch: (s: Record<string, unknown>) => ({ guests: Math.min(20, Math.max(1, Number(s['guests']) || 2)), date: typeof s['date'] === "string" ? s['date'] : "" }),
   loader: ({ params }) => {
     const journey = journeys.find((j) => j.slug === params.slug);
     if (!journey) throw notFound();
@@ -43,7 +43,7 @@ function Checkout() {
     e.preventDefault(); setError("");
     const f = new FormData(e.currentTarget);
     const p = schema.safeParse({ name: f.get("name"), email: f.get("email") });
-    if (!p.success) return setError(p.error.issues[0].message);
+    if (!p.success) return setError(p.error.issues[0]?.message ?? 'Check the form');
     if (!luhn(card)) return setError("That card number isn't valid.");
     if (!expiryValid(exp)) return setError("Enter a future expiry date as MM/YY.");
     if (!/^\d{3,4}$/.test(String(f.get("cvc") ?? ""))) return setError("Enter the 3–4 digit security code.");
