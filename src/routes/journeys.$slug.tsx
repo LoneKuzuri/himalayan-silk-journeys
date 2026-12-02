@@ -2,8 +2,8 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { z } from "zod";
 import { Area, AreaChart, CartesianGrid, ReferenceDot, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
+import { TourHighlights, TourItinerary, TourSeason } from "@/components/TourExperience";
+import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { journeys } from "@/lib/journeys";
 import { getTour } from "@/lib/tours";
@@ -65,9 +65,9 @@ function SummaryBar({ show }: { show: boolean }) {
   );
 }
 
-function ElevationChart() {
+function ElevationChart({ selectedDay }: { selectedDay: number }) {
   const { tour } = useTour();
-  const max = Math.max(...tour.days.map((d) => d.elevation));
+  const max = Math.max(...tour.days.map((d) => d.peakElevation ?? d.elevation));
   const data = tour.days.map((d) => ({ day: `D${d.day}`, elevation: d.elevation, accl: d.acclimatization }));
   return (
     <div className="h-72 w-full">
@@ -87,6 +87,8 @@ function ElevationChart() {
           {data.filter((d) => d.accl).map((d) => (
             <ReferenceDot key={d.day} x={d.day} y={d.elevation} r={8} fill="var(--charcoal)" stroke="var(--brass)" strokeWidth={2} />
           ))}
+          {tour.days.filter((d) => d.day === selectedDay).map((d) => <ReferenceDot key={`selected-${d.day}`} x={`D${d.day}`} y={d.elevation} r={7} fill="var(--brass)" stroke="var(--ivory)" strokeWidth={2} />)}
+          {tour.days.map((d) => d.peakElevation === undefined ? null : <ReferenceDot key={`peak-${d.day}`} x={`D${d.day}`} y={d.peakElevation} r={6} fill="var(--sun)" stroke="var(--charcoal)" strokeWidth={2} label={{ value: `${d.peakElevation} m high point`, position: "insideTopRight", fill: "var(--foreground)", fontSize: 11 }} />)}
         </AreaChart>
       </ResponsiveContainer>
     </div>
@@ -107,11 +109,10 @@ const inquirySchema = z.object({
 const field = "w-full border-b border-border bg-transparent py-2.5 text-sm outline-none placeholder:text-muted-foreground/70 focus:border-brass";
 const label = "block text-[10px] uppercase tracking-[0.25em] text-brass";
 
-function BookingPanel() {
+function BookingPanel({ month, date, onDateChange }: { month: string; date: string; onDateChange: (date: string) => void }) {
   const { format } = useCurrency();
   const { journey: EVEREST } = useTour();
   const [guests, setGuests] = useState(2);
-  const [date, setDate] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "done">("idle");
   const [error, setError] = useState("");
 
@@ -123,7 +124,7 @@ function BookingPanel() {
     if (f.get("website")) return setStatus("done");
     const parsed = inquirySchema.safeParse({
       name: s("name") ?? "", email: s("email") ?? "", whatsapp: s("whatsapp"), departure_date: date || undefined,
-      preferred_dates: s("preferred_dates"), party_size: guests, dietary_needs: s("dietary_needs"), special_requests: s("special_requests"),
+      preferred_dates: [month ? `Preferred month: ${month}` : "", s("preferred_dates")].filter(Boolean).join("; ") || undefined, party_size: guests, dietary_needs: s("dietary_needs"), special_requests: s("special_requests"),
     });
     if (!parsed.success) return setError(parsed.error.issues[0]?.message ?? "Please check the form");
     setStatus("sending");
@@ -151,7 +152,7 @@ function BookingPanel() {
         <span className="text-xs text-muted-foreground">per guest</span>
       </div>
       <div className="grid grid-cols-2 gap-5">
-        <label><span className={label}>Departure</span><input type="date" value={date} onChange={(e) => setDate(e.target.value)} className={field} /></label>
+        <label><span className={label}>Departure</span><input type="date" aria-label="Departure date" value={date} onChange={(e) => onDateChange(e.target.value)} className={field} /></label>
         <div>
           <span className={label} id="guests-label">Guests</span>
           <div className="flex items-center justify-between border-b border-border py-1.5">
@@ -161,6 +162,7 @@ function BookingPanel() {
           </div>
         </div>
       </div>
+      {month && <p className="text-sm text-muted-foreground" data-testid="quote-travel-month">Preferred travel month · <strong>{month}</strong></p>}
       <p className="pt-2 font-serif text-xl">Request Custom Quote</p>
       <input name="name" aria-label="Full name" autoComplete="name" placeholder="Full name" className={field} maxLength={100} />
       <input name="email" type="email" aria-label="Email" autoComplete="email" placeholder="Email" className={field} maxLength={255} />
@@ -183,7 +185,7 @@ function BookingPanel() {
           <li>· 25% deposit secures your dates; balance due 60 days before departure</li>
           <li>· 60+ days: full refund less US$250 admin fee</li>
           <li>· 30–59 days: 50% refund · under 30 days: non-refundable</li>
-          <li>· Weather buffer day built into every itinerary</li>
+          <li>{EVEREST.slug === "mardi-himal-luxury-ridge-trek" ? "· Add a Kathmandu buffer night before your international departure" : "· Discuss weather buffers with your journey designer"}</li>
         </ul>
         <Link to="/legal/$slug" params={{ slug: "cancellation" }} className="mt-3 inline-block font-bold underline">Read the full policy</Link>
       </aside>
@@ -197,6 +199,11 @@ function TourPage() {
   const facts = [["Duration", tour.duration], ["Max altitude", tour.maxAltitude], ["Group size", "Private"], ["Comfort grade", tour.comfort]];
   const [scrolled, setScrolled] = useState(false);
   const [sheet, setSheet] = useState(false);
+  const [selectedDay, setSelectedDay] = useState(1);
+  const [allDays, setAllDays] = useState(false);
+  const [month, setMonth] = useState("");
+  const [date, setDate] = useState("");
+  useEffect(() => { setSelectedDay(1); setAllDays(false); setMonth(""); setDate(""); }, [EVEREST.slug]);
   useEffect(() => {
     if (!sheet) return;
     const k = (e: KeyboardEvent) => e.key === "Escape" && setSheet(false);
@@ -237,55 +244,16 @@ function TourPage() {
 
       <div className="mx-auto grid max-w-7xl gap-16 px-6 py-20 lg:grid-cols-[1fr_380px]">
         <div className="min-w-0 space-y-24">
-          <section>
-            <p className="text-[11px] uppercase tracking-[0.35em] text-brass">Day by day</p>
-            <h2 className="mt-4 text-4xl md:text-5xl">The Itinerary</h2>
-            <Accordion type="single" collapsible defaultValue="d1" className="mt-10 border-t border-border">
-              {tour.days.map((d) => (
-                <AccordionItem key={d.day} value={`d${d.day}`} className="border-border">
-                  <AccordionTrigger className="py-6 hover:no-underline">
-                    <div className="flex flex-1 flex-wrap items-baseline gap-x-5 gap-y-1 text-left">
-                      <span className="w-14 text-[11px] uppercase tracking-[0.25em] text-brass">Day {d.day}</span>
-                      <span className="font-serif text-xl md:text-2xl">{d.title}</span>
-                      {d.acclimatization && <span className="border border-brass px-2 py-0.5 text-[9px] text-brass rounded-full font-semibold">Acclimatization</span>}
-                    </div>
-                  </AccordionTrigger>
-                  <AccordionContent>
-                    <div className="grid gap-8 pb-6 md:grid-cols-2 md:pl-[76px]">
-                      <div>
-                        <dl className="grid grid-cols-3 gap-4 border-y border-border py-4 text-center">
-                          <div><dt className="text-[9px] uppercase tracking-[0.2em] text-muted-foreground">Gain</dt><dd className="font-serif text-lg">+{d.gain} m</dd></div>
-                          <div><dt className="text-[9px] uppercase tracking-[0.2em] text-muted-foreground">Loss</dt><dd className="font-serif text-lg">−{d.loss} m</dd></div>
-                          <div><dt className="text-[9px] uppercase tracking-[0.2em] text-muted-foreground">Walking</dt><dd className="font-serif text-lg">{d.hours}</dd></div>
-                        </dl>
-                        <ul className="mt-5 space-y-2 text-sm text-muted-foreground">
-                          {d.highlights.map((h) => <li key={h} className="flex gap-3"><span className="mt-2 h-px w-4 shrink-0 bg-brass" />{h}</li>)}
-                        </ul>
-                        <p className="mt-6 text-[10px] uppercase tracking-[0.25em] text-brass">Overnight · {d.elevation.toLocaleString()} m</p>
-                        <p className="mt-1 font-serif text-xl">{d.lodge}</p>
-                      </div>
-                      <Carousel className="mx-10 md:mx-12">
-                        <CarouselContent>
-                          {d.photos.map((p, i) => (
-                            <CarouselItem key={i}><img src={p} alt={`${d.lodge} room ${i + 1}`} loading="lazy" className="aspect-[4/3] w-full object-cover" /></CarouselItem>
-                          ))}
-                        </CarouselContent>
-                        <CarouselPrevious className="rounded-none" />
-                        <CarouselNext className="rounded-none" />
-                      </Carousel>
-                    </div>
-                  </AccordionContent>
-                </AccordionItem>
-              ))}
-            </Accordion>
-          </section>
+          <TourHighlights tour={tour} />
+          <TourItinerary tour={tour} selectedDay={selectedDay} onDayChange={setSelectedDay} allDays={allDays} onAllDaysChange={setAllDays} />
 
           {tour.showChart && <section>
             <p className="text-[11px] uppercase tracking-[0.35em] text-brass">Altitude</p>
             <h2 className="mt-4 text-4xl md:text-5xl">Elevation Profile</h2>
             <p className="mt-4 max-w-xl text-sm text-muted-foreground">{tour.chartNote}</p>
-            <div className="mt-10"><ElevationChart /></div>
+            <div className="mt-10"><ElevationChart selectedDay={selectedDay} /></div>
           </section>}
+          <TourSeason region={EVEREST.region} bestMonths={EVEREST.months} month={month} onMonthChange={setMonth} />
 
           <section>
             <h2 className="text-4xl md:text-5xl">What's Included</h2>
@@ -317,21 +285,21 @@ function TourPage() {
 
         <aside className="hidden lg:block">
           <div className="sticky top-24 border border-border bg-card p-8">
-            <BookingPanel />
+            <BookingPanel month={month} date={date} onDateChange={setDate} />
           </div>
         </aside>
       </div>
 
       <div className="fixed inset-x-0 bottom-0 z-40 flex items-center justify-between border-t border-brass/40 bg-ivory px-6 py-4 lg:hidden">
         <p className="font-serif text-xl">From {format(EVEREST.fromUsd)}</p>
-        <button onClick={() => setSheet(true)} className="bg-charcoal px-6 py-3 text-sm text-ivory rounded-full font-semibold">Request Quote</button>
+        <Button onClick={() => setSheet(true)} className="h-12 rounded-full bg-charcoal px-6 text-ivory hover:bg-charcoal/90">Request Quote</Button>
       </div>
       {sheet && (
         <div className="fixed inset-0 z-[60] lg:hidden">
           <div aria-hidden className="absolute inset-0 bg-charcoal/60" onClick={() => setSheet(false)} />
           <div role="dialog" aria-modal="true" aria-label="Request a custom quote" className="absolute inset-x-0 bottom-0 max-h-[90svh] overflow-y-auto bg-ivory p-6">
             <button autoFocus onClick={() => setSheet(false)} className="mb-4 ml-auto block text-[11px] uppercase tracking-[0.2em] text-muted-foreground">Close</button>
-            <BookingPanel />
+            <BookingPanel month={month} date={date} onDateChange={setDate} />
           </div>
         </div>
       )}

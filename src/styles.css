@@ -204,3 +204,6 @@
   .anim-drift, .anim-drift-slow, .anim-cloud, .anim-sun, .anim-walk-l, .anim-walk-r, .anim-graze, .anim-glide, .anim-fly, .anim-ride, .anim-ride-fast { animation: none; }
 }
 html, body { overflow-x: clip; }
+@keyframes tour-day-enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.tour-day-enter { animation: tour-day-enter 250ms ease-out; }
+@media (prefers-reduced-motion: reduce) { .tour-day-enter { animation: none; } }

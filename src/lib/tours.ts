@@ -30,6 +30,8 @@ export type TourDetail = {
   included: string[];
   excluded: string[];
   safety: [string, string][];
+  highlights?: { title: string; description: string; image: string }[];
+  accommodationNote?: string;
 };
 
 const A = [room1, room2, room3];
@@ -54,6 +56,39 @@ const dk = (n: number, title: string, elevation: number, highlights: string[], l
 });
 
 export const tours: Record<string, TourDetail> = {
+  "mardi-himal-luxury-ridge-trek": {
+    slug: "mardi-himal-luxury-ridge-trek", eyebrow: "Annapurna · Private Ridge Journey",
+    hero: annapurna, heroAlt: "Annapurna range above the green foothills of Nepal",
+    summary: "An eight-day private journey through rhododendron forest to the Mardi Himal ridge, with boutique city stays and carefully selected mountain teahouses.",
+    duration: "8 days", maxAltitude: "4,500 m", difficulty: "Moderate to challenging", comfort: "Boutique city stays · mountain teahouses",
+    showChart: true, chartNote: "The line shows overnight elevation. Day 5 includes an afternoon acclimatization walk; day 6's separate marker shows the optional 4,500 m high point, not the sleeping altitude. Heights and walking times are approximate.",
+    accommodationNote: "Mountain rooms are simple teahouse accommodation, not five-star suites. Heating, hot water and private bathrooms cannot be guaranteed. Named city hotels are proposed, subject to availability; room images illustrate the style rather than confirmed properties.",
+    highlights: [
+      { title: "The Fishtail ridge", description: "A high trail facing Machhapuchhre, with the Annapurna range beyond.", image: annapurna },
+      { title: "Forest to open sky", description: "Mossy woodland and spring rhododendrons give way to alpine ridges.", image: annapurna },
+      { title: "Sunrise above High Camp", description: "An early viewpoint walk, with the higher route dependent on weather and your guide's assessment.", image: annapurna },
+      { title: "Pokhara, at ease", description: "A lakeside return, a boutique stay and a quiet celebratory dinner.", image: dining },
+    ],
+    days: [
+      dk(1, "Arrive in Kathmandu", 1400, ["Private airport welcome and hotel transfer", "Meet your guide for a route and altitude briefing", "Equipment fitting and welcome dinner"], "Dwarika's Hotel, Kathmandu (proposed)", B),
+      dk(2, "Fly to Pokhara, walk to Australian Camp", 1900, ["Morning flight, subject to weather", "Private transfer to Kande", "Walk through terraced villages to the ridge"], "Selected Australian Camp teahouse", A, { gain: 250, hours: "2–3 hrs" }),
+      dk(3, "Australian Camp to Forest Camp", 2550, ["Trail through Deurali", "Oak and rhododendron woodland", "A quiet afternoon at Kokar / Forest Camp"], "Selected Forest Camp teahouse", A, { gain: 800, loss: 150, hours: "4–5 hrs" }),
+      dk(4, "Forest Camp to Low Camp", 2970, ["A steady climb through moss-covered forest", "Machhapuchhre views when clouds lift", "Rest and an evening wellbeing check"], "Selected Low Camp teahouse", A, { gain: 420, hours: "3–4 hrs" }),
+      dk(5, "Low Camp to High Camp", 3580, ["Cross Badal Danda's open grassy ridge", "A short optional acclimatization walk", "An unhurried afternoon before the early start"], "Selected High Camp teahouse", A, { gain: 610, hours: "3–4 hrs", acclimatization: true }),
+      dk(6, "Sunrise viewpoint, descend to Badal Danda", 3250, ["Pre-dawn ascent to the upper viewpoint", "Optional continuation towards Mardi Base Camp, only if conditions and fitness allow", "Return via High Camp and descend to sleep lower"], "Selected Badal Danda teahouse", A, { gain: 920, loss: 1250, hours: "7–9 hrs", peakElevation: 4500 }),
+      dk(7, "Descend via Siding, return to Pokhara", 820, ["Forest descent to Siding, around 1,750 m", "Private 4WD transfer to Pokhara", "Lakeside rest and a celebratory dinner"], "Tiger Mountain Pokhara Lodge (proposed)", B, { loss: 1500, hours: "4–5 hrs" }),
+      dk(8, "Pokhara to Kathmandu", 1400, ["Return flight, subject to weather", "Private transfer and day-room arrangements", "Onward departure only with sufficient connection time"], "Kathmandu day room / onward departure", B),
+    ],
+    included: ["Kathmandu–Pokhara return domestic flights", "Private airport, trailhead and Siding transfers", "Annapurna conservation permit and applicable trekking documentation", "Private guide and porter support, including staff insurance", "Boutique city accommodation and selected mountain teahouses as proposed", "All meals on trek; city breakfast and listed dinners", "Loan down jacket, trekking poles and expedition duffel", "Guide medical kit, pulse oximeter and supplemental oxygen provision"],
+    excluded: [...commonEx, "Extra Kathmandu buffer nights and costs from weather delays", "Helicopter upgrades or evacuation costs (insurance required)"],
+    safety: [
+      ["Twice-daily wellbeing checks", "Your guide monitors symptoms and oxygen saturation; symptoms take priority over a device reading."],
+      ["Flexible high point", "The 4,500 m route is optional. Turnaround or descent takes priority when symptoms, snow or ridge conditions make continuation unsafe."],
+      ["Medical and evacuation planning", "Supplemental oxygen and a medical kit support the guide's response; priority helicopter evacuation is at the earliest flyable window, subject to availability."],
+      ["Allow a Kathmandu buffer", "This compact eight-day outline has no full weather-buffer day. Add at least one extra Kathmandu night before an international departure."],
+      ...baseSafety,
+    ],
+  },
   "everest-luxury-lodge-heli-trek": {
     slug: "everest-luxury-lodge-heli-trek",
     eyebrow: "Khumbu · Signature Journey",

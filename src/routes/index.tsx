@@ -307,7 +307,7 @@ function Packages() {
           <div>
             <Eyebrow>Most loved routes</Eyebrow>
             <h2 className="mt-4 text-5xl md:text-6xl">Signature journeys</h2>
-            <p className="mt-4 max-w-lg text-muted-foreground">Five itineraries refined over two decades — each a starting point, tailored entirely to your party.</p>
+            <p className="mt-4 max-w-lg text-muted-foreground">Six distinctive itineraries — each a starting point, tailored entirely to your party.</p>
           </div>
           <Link to="/circuits" className="self-start border-b-2 border-charcoal pb-1 text-sm font-bold md:self-auto">Browse every journey ↗</Link>
         </div>
@@ -316,9 +316,8 @@ function Packages() {
           <PackageCard j={journeys[2]!} />
           <PackageCard j={journeys[1]!} />
         </div>
-        <div className="mt-5 grid gap-5 md:grid-cols-2">
-          <PackageCard j={journeys[3]!} />
-          <PackageCard j={journeys[4]!} />
+        <div className="mt-5 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+          {journeys.slice(3).map((j) => <PackageCard key={j.slug} j={j} />)}
         </div>
       </div>
     </section>

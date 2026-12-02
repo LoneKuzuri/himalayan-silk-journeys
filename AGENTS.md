@@ -14,3 +14,5 @@
 - Shared site header lives in src/components/SiteNav.tsx; reuse it on new pages instead of hand-rolling nav.
 - Public inquiry forms insert directly with the browser client into insert-only tables (anon INSERT policy, no read access) — keeps submissions private without auth.
 - Admin CRM lives under src/routes/_authenticated/admin.tsx; admin access is checked via the has_role() SQL function on user_roles, and RLS grants admins SELECT/UPDATE on lead tables — never trust client-side role flags.
+- Circuit cards, brochures, checkout and sitemap use the shared journeys/tours registries; adding a circuit there keeps every entry point consistent.
+- Tour interaction state belongs in the tour page, shared by the day navigator, elevation chart and both quote panels, so selections survive opening the mobile sheet.

@@ -15,6 +15,7 @@ export type Day = {
   lodge: string;
   photos: string[];
   acclimatization?: boolean;
+  peakElevation?: number;
 };
 
 const A = [room1, room2, room3];

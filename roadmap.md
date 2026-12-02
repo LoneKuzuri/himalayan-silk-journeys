@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Add Mardi Himal circuit, interactive day navigator, highlights and month-to-quote selection; verify mobile and desktop.
 - [x] Homepage, Everest tour, wizard, Trust Center, currency, circuits, brochure, a11y
 - [x] Destination + Styles landing pages, nav/footer sweep
 - [x] Admin role, password show/hide + email reset, new phone number, 5 distinct tour pages, testimonials ribbon, /blogs journal
